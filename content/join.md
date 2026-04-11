@@ -9,11 +9,11 @@ We are not currently recruiting post-graduate research assistants, graduate stud
 
 ## Before Contacting Us 🤔
 
-The best arrangements are mutually beneficial: They advance your career while moving the laboratory's mission forward. Before inquiring, take a few minutes to reflect on:
+The best arrangements are mutually beneficial: they advance your career while moving the laboratory's mission forward. Before inquiring, take a few minutes to reflect on:
 
-1. **Your long-term career goal**. If we meet, we will discuss your expectations and decide whether they are achievable within the lab’s current project timelines so that you can make an informed decision. Successful lab members have a clear vision of how working with us will help them achieve their career goal.
+1. **Your long-term career goal**. If we meet, we will discuss your expectations and decide whether they are achievable within the lab’s current project timelines so that you can make an informed decision. We want you to have a clear vision of how working with us will help you achieve your career goal.
 
-2. **What capabilities you bring.** We work with human intracranial EEG, gaze tracking, computational neural models, and structural connectivity data primarily in Python (and, to a lesser extent, R and MATLAB). Successful lab members usually have previous experience in neuroelectrophysiology, but we are open to diverse technical backgrounds.
+2. **What capabilities you bring.** We work with human intracranial EEG, eye tracking, computational neural models, and structural connectivity data primarily in Python (and, to a lesser extent, R and MATLAB). We welcome people from diverse technical backgrounds, but onboarding will be easier if you have experience in at least one of these areas: electrophysiology, Python, or signal processing. The only absolute requirement is to be highly motivated and self-directed.
 
 ## How to Contact Us ✉️
 
@@ -23,4 +23,4 @@ Please email us at [humanreasoning.lab@gmail.com](mailto:humanreasoning.lab@gmai
 - Your availability and expected duration of your commitment
 - Your Curriculum Vitae (attached as a PDF file)
 
-If you seem like a good match, we will follow up to schedule an interview!
+If you are a good match, we will follow up to schedule an interview!
