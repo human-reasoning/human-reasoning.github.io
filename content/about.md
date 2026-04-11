@@ -3,7 +3,7 @@ title: "About"
 description: "An overview of the Laboratory for Human Reasoning and its mission."
 ---
 
-## 🚀 Why work with us? 🌕
+## 🚀 Why Work With Us? 🌕
 
 This is the [subroutine](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc) from the mission guidance computer onboard the Apollo 11 Lunar Module that computes single-precision sine and cosine:  
   
