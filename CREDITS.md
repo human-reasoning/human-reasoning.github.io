@@ -16,6 +16,21 @@ distributed under their own licenses.
 - The attribution and license link are shown under the photo on the home page
   (edit them in `content/_index.md` → `chess.photo`). Keep them visible wherever the photo is used.
 
+## Illustrations (`assets/images/origins/`)
+
+- `aristotle-organon.png`, `akshapada-gautama-nyaya-sutras.png`, `later-mohists-canons.png`:
+  imagined portraits supplied by the lab for the home page section "An ancient question"
+  (edit it in `content/_index.md` → `origins`). They are modern illustrations, not historical
+  likenesses. Hugo publishes resized WebP copies only.
+- Creator and license: to be confirmed before the site is published.
+
+## Apollo 11 source excerpt
+
+- The sine/cosine subroutine on the home page (`content/_index.md` → `apollo.listing`) is from
+  `Luminary099/SINGLE_PRECISION_SUBROUTINES.agc`, Apollo Guidance Computer source code in the
+  public domain, transcribed by the Virtual AGC project
+  ([github.com/chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11)).
+
 ## Fonts (`static/fonts/`)
 
 - Source Serif 4 — SIL Open Font License 1.1 (`LICENSE-source-serif-4.txt`)

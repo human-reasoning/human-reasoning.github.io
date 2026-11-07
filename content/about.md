@@ -4,52 +4,6 @@ description: "An overview of the Laboratory for Human Reasoning and its mission.
 eyebrow: "The lab"
 ---
 
-## Why Work With Us?
-
-This is the [subroutine](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc) from the mission guidance computer onboard the Apollo 11 Lunar Module that computes single-precision sine and cosine:  
-  
-```  
-        COUNT*  $$/INTER  
-SPCOS       AD  HALF  
-SPSIN       TS  TEMK  
-            TCF SPT  
-            CS  TEMK  
-SPT         DOUBLE  
-            TS  TEMK  
-            TCF POLLEY  
-            XCH TEMK  
-            INDEX TEMK  
-            AD  LIMITS  
-            COM  
-            AD  TEMK  
-            TS  TEMK  
-            TCF POLLEY  
-            TCF ARG90  
-POLLEY      EXTEND  
-            MP  TEMK  
-            TS  SQ  
-            EXTEND  
-            MP  C5/2  
-            AD  C3/2  
-            EXTEND  
-            MP  SQ  
-            AD  C1/2  
-            EXTEND  
-            MP  TEMK  
-            DDOUBL  
-            TS  TEMK  
-            TC  Q  
-ARG90       INDEX A  
-            CS  LIMITS  
-            TC  Q
-```
-
-Cool? We think so too.
-
-It’s a practical solution to a hard problem, built under tight constraints, by people who had to accomplish a mission. 
-
-Human thought put a man on the moon. Our question is: **How did it do that?**
-
 ## Our Mission
 
 The Laboratory for Human Reasoning is a mission-driven cognitive neuroscience laboratory dedicated to the study of human reasoning. Our mission is to construct a faithful computational model of the mesoscale neural dynamics of reasoning in the human brain. We are building toward a future in which the neural computations underlying reasoning can be formally described and used to inform clinical and technological innovation.

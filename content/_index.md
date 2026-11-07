@@ -32,6 +32,41 @@ approach:
     - title: "Test"
       text: "We iteratively test and update these models against empirical human behavioral and neural data collected during reasoning tasks."
 
+origins:
+  eyebrow: "An ancient question"
+  title: "People have tried to write down the rules of reasoning for more than two thousand years."
+  text: "Long before anyone could record from a brain, thinkers in Greece, India and China each set out to describe what makes an inference sound. We are asking how the brain draws one."
+  items:
+    - region: "Greece"
+      date: "4th century BC"
+      work: "Organon"
+      author: "Aristotle"
+      image: "images/origins/aristotle-organon.png"
+      alt: "Illustrated portrait of Aristotle: a grey-haired, bearded man in a blue cloak fastened with a bronze brooch."
+      text: "Aristotle's six works on logic. The *Prior Analytics* sets out the syllogism, the earliest formal study of logic that survives."
+      example: "If A is predicated of all B, and B of all C, A must be predicated of all C."
+      source: "*Prior Analytics* I.4, trans. A. J. Jenkinson"
+    - region: "India"
+      date: "c. 6th century BC – 2nd century AD"
+      work: "Nyāya Sūtras"
+      author: "Attributed to Akṣapāda Gautama"
+      image: "images/origins/akshapada-gautama-nyaya-sutras.png"
+      alt: "Illustrated portrait of an elderly sage with long white hair in a topknot, a long white beard, prayer beads and an ochre robe."
+      text: "The founding text of the Nyāya school counts inference (*anumāna*) among the means of valid knowledge and sets out a five-part argument, from proposition to conclusion."
+      example: "There is fire on the hill, because there is smoke. Wherever there is smoke there is fire, as in a kitchen. The hill has smoke. So there is fire on the hill."
+      source: "A classic example of the five-part argument"
+    - region: "China"
+      date: "Late 4th – mid 3rd century BC"
+      work: "Mohist Canons"
+      author: "The later Mohists"
+      image: "images/origins/later-mohists-canons.png"
+      alt: "Illustrated portrait of a scholar with dark hair tied up under a cloth cap, a short beard and a grey-blue robe."
+      text: "Anonymous followers of Mozi analysed disputation (*biàn*): when a name fits a thing, and when an inference carries over from one statement to a parallel one."
+      original: "白馬，馬也；乘白馬，乘馬也。"
+      originalLang: "zh-Hant"
+      example: "A white horse is a horse; riding a white horse is riding a horse."
+      source: "*Mozi*, Lesser Selection (*Xiǎoqǔ*)"
+
 chess:
   eyebrow: "Strategic planning"
   statement: "If you've ever wondered how the mind thinks its way through a game of chess, so do we!"
@@ -44,7 +79,6 @@ chess:
     source: "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-76052-0335,_Schacholympiade,_Tal_(UdSSR)_gegen_Fischer_(USA).jpg"
     license: "CC BY-SA 3.0 DE"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
-    changes: "colour-toned for this site"
   board:
     # Position after 7...Ne7, the move Tal is playing in the photograph.
     fen: "rnbqk2r/pp2nppp/4p3/b2pP3/1P1p2Q1/P1N5/2P2PPP/R1B1KBNR w KQkq - 1 8"
@@ -55,27 +89,65 @@ chess:
     game: "Fischer – Tal, Leipzig Olympiad 1960 · drawn"
     moves: "1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Ba5 6.b4 cxd4 7.Qg4 Ne7"
 
-quote:
-  text: "Human thought put a man on the moon."
+apollo:
+  eyebrow: "Apollo 11 · 1969"
+  intro: "This is the [subroutine](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc) from the mission guidance computer onboard the Apollo 11 Lunar Module that computes single-precision sine and cosine."
+  aside: "Cool? We think so too."
+  text: "It’s a practical solution to a hard problem, built under tight constraints, by people who had to accomplish a mission."
+  quote: "Human thought put a man on the moon."
   question: "Our question is: **How did it do that?**"
-  caption: "Single-precision sine and cosine, Apollo 11 Lunar Module guidance computer"
-  code: |
-    SPCOS       AD  HALF
-    SPSIN       TS  TEMK
-                TCF SPT
-                CS  TEMK
-    SPT         DOUBLE
-                TS  TEMK
-                TCF POLLEY
-                XCH TEMK
-                INDEX TEMK
-                AD  LIMITS
-    POLLEY      EXTEND
-                MP  TEMK
-                TS  SQ
-                EXTEND
-                MP  C5/2
-                AD  C3/2
+  listing:
+    title: "Single precision sine and cosine"
+    meta: "Luminary099 · p. 1102"
+    caption: "From Luminary 1A (build 099), the Lunar Module's guidance software for Apollo 11. This listing was assembled on July 14, 1969, two days before launch."
+    source: "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc"
+    sourceLabel: "Full source on GitHub"
+    # Columns: label, instruction, operand, original comment. Keep the 6-space base indent.
+    code: |2-
+              COUNT*  $$/INTER
+      SPCOS   AD      HALF      # ARGUMENTS SCALED AT PI
+      SPSIN   TS      TEMK
+              TCF     SPT
+              CS      TEMK
+      SPT     DOUBLE
+              TS      TEMK
+              TCF     POLLEY
+              XCH     TEMK
+              INDEX   TEMK
+              AD      LIMITS
+              COM
+              AD      TEMK
+              TS      TEMK
+              TCF     POLLEY
+              TCF     ARG90
+      POLLEY  EXTEND
+              MP      TEMK
+              TS      SQ
+              EXTEND
+              MP      C5/2
+              AD      C3/2
+              EXTEND
+              MP      SQ
+              AD      C1/2
+              EXTEND
+              MP      TEMK
+              DDOUBL
+              TS      TEMK
+              TC      Q
+      ARG90   INDEX   A
+              CS      LIMITS
+              TC      Q         # RESULT SCALED AT 1
+  notes:
+    title: "Reading the listing"
+    items:
+      - label: "SPCOS"
+        text: "Cosine is sine shifted by a quarter turn. Angles are scaled so that 1 means 180°, so adding `HALF` adds 90°."
+      - label: "SPSIN · SPT"
+        text: "Fold any angle into the range −90° to +90°, where the polynomial is accurate, using sin(180° − θ) = sin θ."
+      - label: "POLLEY"
+        text: "Sine as a polynomial in four multiplications: sin(90°·x) ≈ 1.5706x − 0.6432x³ + 0.0727x⁵, within about 0.0001. The constants are stored at half size to fit the 15-bit word, and `DDOUBL` doubles the answer back."
+      - label: "ARG90"
+        text: "At exactly ±90° the answer, ±1, is too big for the word, so the routine returns the largest value a word can hold instead."
 
 methods:
   eyebrow: "Methods"

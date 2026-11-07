@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Home page: Apollo 11 band — the guidance computer's sine/cosine subroutine
+   and the lab's question.
+   ========================================================================== */
+
+.band--apollo {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(60rem 40rem at 85% 0%, rgba(111, 140, 255, 0.10), transparent 60%),
+        var(--night);
+    color: var(--on-night);
+}
+
+.apollo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    grid-template-areas:
+        "copy  code"
+        "notes code";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    row-gap: clamp(2.5rem, 4vw, 3.5rem);
+    align-items: start;
+}
+
+/* Copy ------------------------------------------------------------------ */
+.apollo__copy { grid-area: copy; }
+.apollo__copy p { margin: 0; }
+.apollo__copy .eyebrow { margin-bottom: 1.5rem; }
+.apollo__intro { font-size: var(--step-1); line-height: 1.6; color: var(--on-night-2); max-width: 40ch; }
+.apollo__intro a { color: var(--on-night); text-decoration: underline; text-decoration-color: var(--night-blue); text-underline-offset: 3px; }
+.apollo__intro a:hover { color: #fff; text-decoration-color: currentColor; }
+.apollo__copy .apollo__aside {
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: var(--step-3);
+    font-weight: 440;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--on-night);
+}
+.apollo__copy .apollo__text { margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.6; color: var(--on-night-2); max-width: 40ch; }
+
+/* The listing, as a printout on the night ground -------------------------- */
+.agc {
+    grid-area: code;
+    margin: 0;
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+.agc__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.8rem 1.25rem;
+    border-bottom: 1px solid var(--night-line);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-night-2);
+}
+.agc__code {
+    margin: 0;
+    padding: 1rem 0;
+    background: none;
+    border-radius: 0;
+    overflow-x: auto;
+}
+.agc__code code {
+    display: block;
+    counter-reset: agc-line;
+    padding: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.62;
+    color: var(--on-night-2);
+    white-space: normal;            /* spacing comes from the column grid, not the source */
+}
+.agc__line {
+    counter-increment: agc-line;
+    display: grid;
+    grid-template-columns: 2.5ch 7ch 7ch 8ch minmax(0, 1fr);
+    column-gap: 1ch;
+    padding: 0 1.25rem 0 0.9rem;
+    white-space: pre;
+}
+.agc__line::before {
+    content: counter(agc-line, decimal-leading-zero);
+    color: rgba(238, 241, 246, 0.26);
+    text-align: right;
+    user-select: none;
+}
+.agc__line:hover { background: rgba(255, 255, 255, 0.04); }
+.agc__label { color: var(--on-night); font-weight: 500; }
+.agc__op { color: var(--night-blue); }
+.agc__arg { color: var(--on-night-2); }
+.agc__comment { color: var(--night-gray); white-space: normal; }
+
+.agc__caption {
+    padding: 0.9rem 1.25rem 1.1rem;
+    border-top: 1px solid var(--night-line);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--on-night-2);
+}
+.agc__caption p { display: inline; margin: 0; }
+.agc__caption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--on-night);
+    text-decoration: underline;
+    text-decoration-color: var(--night-line);
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+.agc__caption a:hover { color: #fff; text-decoration-color: currentColor; }
+.agc__caption svg { width: 0.85em; height: 0.85em; }
+
+/* Notes keyed to the labels in the listing -------------------------------- */
+.apollo__notes { grid-area: notes; }
+.apollo__notes-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-night-2);
+}
+.apollo__notes dl { margin: 0; display: grid; gap: 1rem; }
+.apollo__note {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--night-line);
+}
+.apollo__note dt {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--on-night);
+}
+.apollo__note dd { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--on-night-2); max-width: 46ch; }
+.apollo__note dd p { margin: 0; }
+.apollo__note code {
+    padding: 0 0.25em;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.86em;
+    color: var(--on-night);
+}
+
+/* The question ------------------------------------------------------------ */
+.apollo__finale {
+    margin-top: clamp(3.5rem, 7vw, 6.5rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--night-line);
+}
+.apollo__quote { margin: 0; padding: 0; border: 0; }
+.apollo__quote p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-4);
+    font-weight: 440;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--on-night);
+    font-variation-settings: "opsz" 60;
+}
+.apollo__quote .apollo__question {
+    margin-top: 1.25rem;
+    font-size: var(--step-2);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--on-night-2);
+}
+.apollo__question strong {
+    font-weight: 600;
+    color: var(--on-night);
+    background-image: linear-gradient(90deg, var(--night-red), var(--night-blue));
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    padding-bottom: 2px;
+}
+
+/* Responsive -------------------------------------------------------------- */
+@media (max-width: 1080px) {
+    .apollo { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); }
+}
+
+@media (max-width: 960px) {
+    .apollo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "code" "notes";
+        grid-template-rows: none;
+    }
+    .agc { max-width: 40rem; }
+}
+
+@media (max-width: 560px) {
+    .agc__code code { font-size: 0.76rem; }
+    .agc__line { grid-template-columns: 2.5ch 6.5ch 6.5ch minmax(0, 1fr); padding-right: 1rem; }
+    .agc__comment { grid-column: 2 / -1; }
+    .apollo__note { grid-template-columns: 1fr; gap: 0.35rem; }
+}

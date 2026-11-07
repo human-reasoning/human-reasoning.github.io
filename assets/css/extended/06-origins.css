@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Home page: origins section (three ancient traditions of logic)
+   Portraits sit like contacts on one lead, ringed in the logo's colours.
+   ========================================================================== */
+
+.origins__lede { margin: 1.25rem 0 0; max-width: 46ch; font-size: var(--step-1); line-height: 1.6; color: var(--ink-2); }
+
+.origins {
+    --portrait: 184px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3.5vw, 3.5rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+/* The lead line running through the three portraits */
+.origins::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--portrait) / 2);
+    height: 1px;
+    background: var(--line-2);
+}
+
+/* Each tradition spans five shared rows (portrait, title, text, specimen, source) via subgrid,
+   so titles, paragraphs and specimen boxes line up across the three columns. */
+.origin {
+    --ring: var(--mark-gray);
+    position: relative;
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+}
+.origin--1 { --ring: var(--red); }
+.origin--3 { --ring: var(--blue); }
+
+.origin__portrait {
+    width: var(--portrait);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line-2), 0 0 0 7px var(--paper), 0 0 0 8.5px var(--ring);
+}
+.origin__portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85);
+    mix-blend-mode: multiply;       /* the drawing's cream paper takes on the site's paper */
+}
+
+.origin__head { margin-top: 1.75rem; }
+.origin__meta {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+.origin__work { margin: 0.45rem 0 0.2rem; font-size: var(--step-2); font-weight: 520; line-height: 1.1; }
+.origin__author { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+.origin__text { margin: 1rem 0 0; max-width: 38ch; line-height: 1.65; color: var(--ink-2); }
+
+/* A specimen argument from each tradition */
+.origin__example {
+    grid-row: span 2;
+    display: grid;
+    grid-template-rows: subgrid;    /* specimen boxes share one height; sources share the next row */
+    row-gap: 0;
+    margin: 0;
+    padding-top: 1.5rem;
+}
+.origin__example blockquote {
+    margin: 0;
+    align-self: stretch;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--ring);
+    border-radius: 0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0;
+    background: var(--surface);
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--ink);
+}
+.origin__example blockquote p { margin: 0; }
+.origin__example .origin__original {
+    margin-bottom: 0.4rem;
+    font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", var(--font-serif);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    word-break: keep-all;           /* wrap Chinese at its punctuation, not mid-phrase */
+}
+.origin__example figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+/* The chess band follows; give it the alternate ground so the bands keep alternating */
+.band--chess { background: var(--paper-2); border-block: 1px solid var(--line); }
+
+@media (max-width: 1080px) {
+    .origins { --portrait: 150px; }
+}
+
+/* Phones and tablets: one tradition per row, portrait beside its title */
+@media (max-width: 880px) {
+    .origins { --portrait: 96px; grid-template-columns: 1fr; gap: 2.75rem; }
+    .origins::before { display: none; }
+    .origin {
+        grid-row: auto;
+        grid-template-rows: none;
+        grid-template-columns: var(--portrait) minmax(0, 1fr);
+        column-gap: 1.25rem;
+        align-items: center;
+    }
+    .origin__portrait { box-shadow: 0 0 0 1px var(--line-2), 0 0 0 4px var(--paper), 0 0 0 5.5px var(--ring); }
+    .origin__head { margin-top: 0; }
+    .origin__work { font-size: var(--step-1); }
+    .origin__text, .origin__example { grid-column: 1 / -1; }
+    .origin__text { max-width: none; }
+    .origin__example { grid-row: auto; display: block; padding-top: 1rem; }
+}

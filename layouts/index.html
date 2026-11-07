@@ -61,6 +61,47 @@
 </section>
 {{- end }}
 
+{{- with $p.origins }}
+<section class="band band--origins" aria-labelledby="origins-title">
+  <div class="wrap">
+    <header class="section-head origins__head">
+      {{- with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h2 id="origins-title">{{ .title | markdownify }}</h2>
+      {{- with .text }}<p class="origins__lede">{{ . | markdownify }}</p>{{ end }}
+    </header>
+    <ol class="origins">
+      {{- range $i, $item := .items }}
+      <li class="origin origin--{{ add $i 1 }}">
+        <div class="origin__portrait">
+          {{- with resources.Get $item.image }}
+          {{- $small := .Resize "240x webp q82" }}{{ $large := .Resize "480x webp q82" }}
+          <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 240w, {{ $large.RelPermalink }} 480w" sizes="(max-width: 880px) 96px, (max-width: 1080px) 150px, 184px" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ $item.alt }}" loading="lazy" decoding="async">
+          {{- else }}
+          {{- errorf "Home page origins image not found in assets/: %s" $item.image }}
+          {{- end }}
+        </div>
+        <div class="origin__head">
+          <p class="origin__meta">{{ $item.region }} · {{ $item.date }}</p>
+          <h3 class="origin__work">{{ $item.work }}</h3>
+          <p class="origin__author">{{ $item.author }}</p>
+        </div>
+        <p class="origin__text">{{ $item.text | markdownify }}</p>
+        {{- with $item.example }}
+        <figure class="origin__example">
+          <blockquote>
+            {{- with $item.original }}<p class="origin__original" lang="{{ $item.originalLang | default "zh" }}">{{ . }}</p>{{ end }}
+            <p>{{ . | markdownify }}</p>
+          </blockquote>
+          {{- with $item.source }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+        </figure>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
 {{- with $p.chess }}
 <section class="band band--chess" aria-labelledby="chess-title">
   <div class="wrap chess">
@@ -81,7 +122,7 @@
         <span class="print__title">{{ .caption }}</span>
         <span class="print__credit">
           Photo: <a href="{{ .source }}" rel="noopener">{{ .credit }}</a>,
-          <a href="{{ .licenseUrl }}" rel="license noopener">{{ .license }}</a>{{ with .changes }}, {{ . }}{{ end }}.
+          <a href="{{ .licenseUrl }}" rel="license noopener">{{ .license }}</a>
         </span>
       </figcaption>
     </figure>
@@ -107,22 +148,54 @@
 </section>
 {{- end }}
 
-{{- with $p.quote }}
-<section class="band band--quote" aria-label="Our question">
-  <div class="wrap quote">
-    <figure class="quote__figure">
-      <blockquote class="quote__text">
-        <p>{{ .text | markdownify }}</p>
-        {{- with .question }}<p class="quote__question">{{ . | markdownify }}</p>{{ end }}
-      </blockquote>
-    </figure>
-    {{- with .code }}
-    <figure class="quote__listing" aria-hidden="true">
-      <pre><code>{{ . }}</code></pre>
-      {{- with $p.quote.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+{{- with $p.apollo }}
+<section class="band band--apollo" aria-label="Apollo 11 and our question">
+  <div class="wrap apollo">
+    <div class="apollo__copy">
+      {{- with .eyebrow }}<p class="eyebrow eyebrow--on-dark">{{ . }}</p>{{ end }}
+      {{- with .intro }}<p class="apollo__intro">{{ . | markdownify }}</p>{{ end }}
+      {{- with .aside }}<p class="apollo__aside">{{ . | markdownify }}</p>{{ end }}
+      {{- with .text }}<p class="apollo__text">{{ . | markdownify }}</p>{{ end }}
+    </div>
+
+    {{- with .listing }}
+    <figure class="agc">
+      <div class="agc__bar"><span>{{ .title }}</span>{{ with .meta }}<span>{{ . }}</span>{{ end }}</div>
+      {{- /* Each source line is split into label / instruction / operand / comment columns. */}}
+      <pre class="agc__code"><code>
+        {{- range split .code "\n" }}
+        {{- with index (findRESubmatch `^(\S*)\s+(\S+)\s*([^#]*?)\s*(#.*)?$` . 1) 0 -}}
+        <span class="agc__line"><span class="agc__label">{{ index . 1 }}</span> <span class="agc__op">{{ index . 2 }}</span> <span class="agc__arg">{{ index . 3 }}</span> <span class="agc__comment">{{ index . 4 }}</span></span>
+        {{- end }}
+        {{- end }}
+      </code></pre>
+      <figcaption class="agc__caption">
+        {{ .caption | markdownify }}
+        {{- with .source }} <a href="{{ . }}" rel="noopener">{{ $p.apollo.listing.sourceLabel | default "Source" }} {{ partial "lhr/icon.html" "external" }}</a>{{ end }}
+      </figcaption>
     </figure>
     {{- end }}
+
+    {{- with .notes }}
+    <div class="apollo__notes">
+      {{- with .title }}<p class="apollo__notes-title">{{ . }}</p>{{ end }}
+      <dl>
+        {{- range .items }}
+        <div class="apollo__note"><dt>{{ .label }}</dt><dd>{{ .text | markdownify }}</dd></div>
+        {{- end }}
+      </dl>
+    </div>
+    {{- end }}
   </div>
+
+  {{- with .quote }}
+  <div class="wrap apollo__finale">
+    <blockquote class="apollo__quote">
+      <p>{{ . | markdownify }}</p>
+      {{- with $p.apollo.question }}<p class="apollo__question">{{ . | markdownify }}</p>{{ end }}
+    </blockquote>
+  </div>
+  {{- end }}
 </section>
 {{- end }}
 
