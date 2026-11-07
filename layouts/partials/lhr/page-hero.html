@@ -1,5 +1,18 @@
-{{- /* Interior page header. Front matter: `eyebrow` (optional), `lede` (optional; falls back to `description`). */ -}}
-<header class="page-hero">
+{{- /* Interior page header. Front matter: `eyebrow` (optional), `lede` (optional; falls back to `description`),
+     `heroArt: fade` (optional): a faded, feathered detail of Rembrandt's Aristotle with a Bust of Homer
+     behind the title. Its credit is in the footer (layouts/partials/footer.html). */ -}}
+{{- $art := .Params.heroArt }}
+<header class="page-hero{{ with $art }} page-hero--{{ . }}{{ end }}">
+  {{- if eq $art "fade" }}
+  {{- with resources.Get "images/rembrandt/fade.jpg" }}
+  {{- $m := .Resize "600x webp q72" }}{{ $l := .Resize "1000x webp q72" }}
+  <div class="page-hero__fade" aria-hidden="true">
+    <img src="{{ $l.RelPermalink }}" srcset="{{ $m.RelPermalink }} 600w, {{ $l.RelPermalink }} 1000w" sizes="(max-width: 720px) 100vw, 44vw" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="" decoding="async">
+  </div>
+  {{- else }}
+  {{- errorf "Hero image not found: assets/images/rembrandt/fade.jpg" }}
+  {{- end }}
+  {{- end }}
   <div class="wrap page-hero__inner">
     <p class="eyebrow">{{ .Params.eyebrow | default site.Title }}</p>
     <h1 class="page-hero__title">

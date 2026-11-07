@@ -16,6 +16,16 @@ distributed under their own licenses.
 - The attribution and license link are shown under the photo on the home page
   (edit them in `content/_index.md` → `chess.photo`). Keep them visible wherever the photo is used.
 
+## Painting (`assets/images/rembrandt/`)
+
+- Rembrandt, *Aristotle with a Bust of Homer*, 1653. Oil on canvas. The Metropolitan Museum of Art,
+  New York, 61.198 ([collection page](https://www.metmuseum.org/art/collection/search/437394)).
+- Public domain: Met Open Access image `DP-30758-001.jpg` (CC0). No attribution is required; the
+  site credits it anyway.
+- `fade.jpg`: a crop of that image toned to a warm monochrome. On pages with `heroArt: fade` it is
+  faded and feathered behind the title with CSS; Hugo publishes resized WebP copies only.
+- The credit is a small line at the foot of those pages (`layouts/partials/footer.html`).
+
 ## Illustrations (`assets/images/origins/`)
 
 - `aristotle-organon.png`, `akshapada-gautama-nyaya-sutras.png`, `later-mohists-canons.png`:

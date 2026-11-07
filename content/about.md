@@ -2,6 +2,8 @@
 title: "About"
 description: "An overview of the Laboratory for Human Reasoning and its mission."
 eyebrow: "The lab"
+# Faded Rembrandt detail behind the title (credit in the footer). Delete to remove.
+heroArt: fade
 ---
 
 ## Our Mission
