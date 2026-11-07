@@ -1,17 +1,23 @@
 {{- /* Interior page header. Front matter: `eyebrow` (optional), `lede` (optional; falls back to `description`),
-     `heroArt: fade` (optional): a faded, feathered detail of Rembrandt's Aristotle with a Bust of Homer
-     behind the title. Its credit is in the footer (layouts/partials/footer.html). */ -}}
+     `heroArt` (optional): a faint historical motif behind the title, kept clear of the circle outlines.
+       rembrandt  Rembrandt's Aristotle with a Bust of Homer, faded and feathered (About)
+       ilipa      the manoeuvre at Ilipa, redrawn as line art after Liddell Hart's 1926 map (Projects)
+     Each one's credit is a quiet line in the footer (layouts/partials/footer.html). */ -}}
 {{- $art := .Params.heroArt }}
 <header class="page-hero{{ with $art }} page-hero--{{ . }}{{ end }}">
-  {{- if eq $art "fade" }}
+  {{- if eq $art "rembrandt" }}
   {{- with resources.Get "images/rembrandt/fade.jpg" }}
   {{- $m := .Resize "600x webp q72" }}{{ $l := .Resize "1000x webp q72" }}
-  <div class="page-hero__fade" aria-hidden="true">
+  <div class="page-hero__motif page-hero__motif--rembrandt" aria-hidden="true">
     <img src="{{ $l.RelPermalink }}" srcset="{{ $m.RelPermalink }} 600w, {{ $l.RelPermalink }} 1000w" sizes="(max-width: 720px) 100vw, 44vw" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="" decoding="async">
   </div>
   {{- else }}
   {{- errorf "Hero image not found: assets/images/rembrandt/fade.jpg" }}
   {{- end }}
+  {{- else if eq $art "ilipa" }}
+  <div class="page-hero__motif page-hero__motif--ilipa" aria-hidden="true">{{ partial "lhr/ilipa.html" . }}</div>
+  {{- else if $art }}
+  {{- errorf "Page %q: unknown heroArt %q (use rembrandt or ilipa)" .RelPermalink $art }}
   {{- end }}
   <div class="wrap page-hero__inner">
     <p class="eyebrow">{{ .Params.eyebrow | default site.Title }}</p>

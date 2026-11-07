@@ -1,0 +1,55 @@
+{{- /* The central manoeuvre at Ilipa (206 BC), redrawn after the map in B. H. Liddell Hart,
+     A Greater than Napoleon: Scipio Africanus (1926). Lines and units only: no camps, terrain or lettering.
+     Top: the Carthaginian line (Spanish, Africans, Spanish), cavalry above, elephants at the ends.
+     Bottom: Scipio's Spanish allies in the centre, Roman foot, velites and cavalry on the wings.
+     The centre advances slowly (dashed, to the dashed box) while each wing marches out diagonally
+     and wheels onto the enemy's flank. Colours come from CSS (.ilipa). */ -}}
+<svg class="ilipa" viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <defs>
+    <pattern id="ilipa-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle class="ilipa__dot" cx="3" cy="3" r="1.1"/>
+    </pattern>
+    <marker id="ilipa-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="ilipa__head" d="M0,1 L10,5 L0,9 Z"/>
+    </marker>
+    <marker id="ilipa-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="ilipa__head-ink" d="M0,1 L10,5 L0,9 Z"/>
+    </marker>
+    <g id="ilipa-wing">
+      <!-- Roman foot, velites and cavalry -->
+      <rect class="ilipa__unit ilipa__unit--roman" x="268" y="372" width="104" height="14"/>
+      <path class="ilipa__velites" d="M268,398 H372 M272,398 v5 M280,398 v5 M288,398 v5 M296,398 v5 M304,398 v5 M312,398 v5 M320,398 v5 M328,398 v5 M336,398 v5 M344,398 v5 M352,398 v5 M360,398 v5 M368,398 v5"/>
+      <rect class="ilipa__unit" x="268" y="410" width="88" height="14"/>
+      <path class="ilipa__unit ilipa__unit--roman" d="M268,424 L356,410 L356,424 Z"/>
+      <!-- Diagonal marches out to the wing -->
+      <path class="ilipa__march" d="M276,368 L196,238"/>
+      <path class="ilipa__march" d="M262,406 L132,248"/>
+      <!-- Three hooks up into the wing, and two wheels round its end -->
+      <path class="ilipa__hook" d="M196,236 C186,212 178,184 177,147"/>
+      <path class="ilipa__hook" d="M200,234 C205,208 206,182 205,147"/>
+      <path class="ilipa__hook" d="M206,232 C224,210 233,184 233,147"/>
+      <path class="ilipa__hook" d="M132,246 C60,240 44,122 80,88 C98,72 122,71 152,73"/>
+      <path class="ilipa__hook" d="M138,246 C94,244 72,192 73,162 C74,146 80,137 90,132"/>
+    </g>
+  </defs>
+
+  <!-- Carthaginian line -->
+  <rect class="ilipa__unit" x="160" y="123" width="192" height="14"/>
+  <rect class="ilipa__unit" x="364" y="123" width="272" height="14"/>
+  <rect class="ilipa__unit" x="648" y="123" width="192" height="14"/>
+  <rect class="ilipa__unit" x="168" y="66" width="80" height="14"/>
+  <path class="ilipa__unit" d="M168,80 L248,66"/>
+  <rect class="ilipa__unit" x="752" y="66" width="80" height="14"/>
+  <path class="ilipa__unit" d="M752,66 L832,80"/>
+  <path class="ilipa__elephants" d="M98,137 l5.5,-11 l5.5,11 Z M110,137 l5.5,-11 l5.5,11 Z M122,137 l5.5,-11 l5.5,11 Z M134,137 l5.5,-11 l5.5,11 Z"/>
+  <path class="ilipa__elephants" d="M856,137 l5.5,-11 l5.5,11 Z M868,137 l5.5,-11 l5.5,11 Z M880,137 l5.5,-11 l5.5,11 Z M892,137 l5.5,-11 l5.5,11 Z"/>
+
+  <!-- Scipio's Spanish allies, held back, and their slow advance in the centre -->
+  <rect class="ilipa__unit ilipa__unit--allies" x="392" y="372" width="216" height="14"/>
+  <path class="ilipa__advance" d="M500,368 V264"/>
+  <rect class="ilipa__advance" x="400" y="248" width="200" height="12"/>
+
+  <!-- The two wings, one mirrored -->
+  <use href="#ilipa-wing"/>
+  <use href="#ilipa-wing" transform="matrix(-1 0 0 1 1000 0)"/>
+</svg>

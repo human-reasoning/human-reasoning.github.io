@@ -22,9 +22,20 @@ distributed under their own licenses.
   New York, 61.198 ([collection page](https://www.metmuseum.org/art/collection/search/437394)).
 - Public domain: Met Open Access image `DP-30758-001.jpg` (CC0). No attribution is required; the
   site credits it anyway.
-- `fade.jpg`: a crop of that image toned to a warm monochrome. On pages with `heroArt: fade` it is
+- `fade.jpg`: a crop of that image toned to a warm monochrome. On pages with `heroArt: rembrandt` it is
   faded and feathered behind the title with CSS; Hugo publishes resized WebP copies only.
 - The credit is a small line at the foot of those pages (`layouts/partials/footer.html`).
+
+## Battle of Ilipa drawing (`layouts/partials/lhr/ilipa.html`)
+
+- A new line drawing of the central manoeuvre only (units, marches and wheels; no terrain, camps or
+  lettering), redrawn after the map "Battle of Ilipa: Scipio's Manoeuvre" in B. H. Liddell Hart,
+  *A Greater than Napoleon: Scipio Africanus* (William Blackwood & Sons, 1926), as scanned by
+  [Project Gutenberg, eBook #77699](https://www.gutenberg.org/ebooks/77699).
+- The 1926 book is in the public domain in the United States. Outside the US it may still be in
+  copyright (Liddell Hart died in 1970). No scan is used on the site; only the redrawn geometry.
+- Shown faintly behind the Projects page title (`heroArt: ilipa`), hidden on phones; the credit is a
+  small line at the foot of that page.
 
 ## Illustrations (`assets/images/origins/`)
 
