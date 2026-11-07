@@ -1,0 +1,149 @@
+{{- define "main" }}
+{{- $p := .Params }}
+
+{{- with $p.hero }}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      {{- with .eyebrow }}<p class="eyebrow eyebrow--on-dark">{{ . }}</p>{{ end }}
+      <h1 class="hero__title" id="hero-title">{{ .title | default site.Title }}</h1>
+      {{- with .lede }}<p class="hero__lede">{{ . | markdownify }}</p>{{ end }}
+      {{- with .actions }}
+      <div class="hero__actions">
+        {{- range . }}
+        <a class="button{{ with .style }} button--{{ . }}{{ end }}" href="{{ .url | relLangURL }}">{{ .label }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      {{- partial "lhr/hero-art.html" . }}
+    </div>
+  </div>
+  <div class="hero__trace" aria-hidden="true">{{ partial "lhr/trace.html" . }}</div>
+</section>
+{{- end }}
+
+{{- with $p.mission }}
+<section class="band band--mission" aria-labelledby="mission-title">
+  <div class="wrap mission">
+    <div class="mission__head">
+      <p class="eyebrow">{{ .eyebrow }}</p>
+      <h2 class="mission__statement" id="mission-title">{{ .statement | markdownify }}</h2>
+    </div>
+    <div class="mission__body">
+      {{- with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+      {{- with .link }}
+      <a class="text-link" href="{{ .url | relLangURL }}">{{ .label }} {{ partial "lhr/icon.html" "arrow" }}</a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.approach }}
+<section class="band band--approach" aria-labelledby="approach-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{{ .eyebrow }}</p>
+      <h2 id="approach-title">{{ .title }}</h2>
+    </header>
+    <ol class="pillars">
+      {{- range $i, $item := .items }}
+      <li class="pillar pillar--{{ add $i 1 }}">
+        <span class="pillar__index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <h3 class="pillar__title">{{ $item.title }}</h3>
+        <p class="pillar__text">{{ $item.text | markdownify }}</p>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.chess }}
+<section class="band band--chess" aria-labelledby="chess-title">
+  <div class="wrap chess">
+    {{- with .photo }}
+    <figure class="print">
+      <div class="print__frame">
+        {{- with resources.Get .src }}
+        {{- $small := .Resize "480x webp q82" }}{{ $large := .Resize (printf "%dx webp q82" .Width) }}
+        <picture>
+          <source type="image/webp" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} {{ .Width }}w" sizes="(max-width: 960px) min(92vw, 480px), 460px">
+          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $p.chess.photo.alt }}" loading="lazy" decoding="async">
+        </picture>
+        {{- else }}
+        {{- errorf "Home page chess photo not found in assets/: %s" .src }}
+        {{- end }}
+      </div>
+      <figcaption class="print__caption">
+        <span class="print__title">{{ .caption }}</span>
+        <span class="print__credit">
+          Photo: <a href="{{ .source }}" rel="noopener">{{ .credit }}</a>,
+          <a href="{{ .licenseUrl }}" rel="license noopener">{{ .license }}</a>{{ with .changes }}, {{ . }}{{ end }}.
+        </span>
+      </figcaption>
+    </figure>
+    {{- end }}
+
+    <div class="chess__copy">
+      {{- with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h2 class="chess__statement" id="chess-title">{{ .statement | markdownify }}</h2>
+      {{- with .text }}<p class="chess__text">{{ . | markdownify }}</p>{{ end }}
+
+      {{- with .board }}
+      <figure class="chess__board">
+        {{- partial "lhr/board.html" (dict "fen" .fen "from" .from "to" .to "label" .label) }}
+        <figcaption>
+          <span class="chess__board-title">{{ .title }}</span>
+          <span class="chess__board-game">{{ .game }}</span>
+          <span class="chess__board-moves">{{ .moves }}</span>
+        </figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.quote }}
+<section class="band band--quote" aria-label="Our question">
+  <div class="wrap quote">
+    <figure class="quote__figure">
+      <blockquote class="quote__text">
+        <p>{{ .text | markdownify }}</p>
+        {{- with .question }}<p class="quote__question">{{ . | markdownify }}</p>{{ end }}
+      </blockquote>
+    </figure>
+    {{- with .code }}
+    <figure class="quote__listing" aria-hidden="true">
+      <pre><code>{{ . }}</code></pre>
+      {{- with $p.quote.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<section class="band band--closing">
+  <div class="wrap closing">
+    {{- with $p.methods }}
+    <div class="closing__methods">
+      <p class="eyebrow">{{ .eyebrow }}</p>
+      <ul class="chips">
+        {{- range .items }}<li class="chip">{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    {{- end }}
+    {{- with $p.join }}
+    <div class="closing__join">
+      <h2 class="closing__title">{{ .title | markdownify }}</h2>
+      {{- with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+      {{- with .action }}<a class="button" href="{{ .url | relLangURL }}">{{ .label }} {{ partial "lhr/icon.html" "arrow" }}</a>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{- end }}

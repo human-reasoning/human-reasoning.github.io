@@ -1,7 +1,7 @@
 {{- define "main" }}
 
-<header class="page-header">
-</header>
+{{- partial "lhr/page-hero.html" . }}
+<div class="wrap page-body">
 
 <ul class="terms-tags">
     {{- $type := .Type }}
@@ -16,4 +16,5 @@
     {{- end }}
 </ul>
 
+</div>
 {{- end }}

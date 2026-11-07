@@ -1,51 +1,87 @@
+/* ==========================================================================
+   Design tokens — Laboratory for Human Reasoning
+   Palette is drawn from the lab's Euler-diagram logo (gray / red / blue),
+   set on a warm "paper" ground with deep "night" ink.
+   The lower block maps these onto PaperMod's variable names so the theme's
+   built-in components (code blocks, tables, archive, tags) inherit them.
+   ========================================================================== */
 :root {
+    /* Typography */
+    --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+    --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+    --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+    --step-0: clamp(1.03rem, 1rem + 0.15vw, 1.125rem);
+    --step-1: clamp(1.18rem, 1.1rem + 0.4vw, 1.4rem);
+    --step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.95rem);
+    --step-3: clamp(1.85rem, 1.5rem + 1.6vw, 2.8rem);
+    --step-4: clamp(2.35rem, 1.75rem + 2.9vw, 4.25rem);
+
+    /* Colour */
+    --paper: #f7f5f0;
+    --paper-2: #efebe2;
+    --surface: #ffffff;
+    --ink: #131a27;
+    --ink-2: #454e61;
+    --ink-3: #636b7e;
+    --line: #e2dccf;
+    --line-2: #cbc3b1;
+    --red: #c4302b;
+    --red-ink: #a8231f;
+    --red-soft: #f7e1dd;
+    --blue: #2547c0;
+    --blue-ink: #1f3ca6;
+    --blue-soft: #e0e6f8;
+    --mark-gray: #5f5f5f;
+
+    --night: #0d1320;
+    --night-2: #151d30;
+    --night-line: rgba(255, 255, 255, 0.12);
+    --on-night: #eef1f6;
+    --on-night-2: #aeb7ca;
+    --night-red: #ff6257;
+    --night-blue: #6f8cff;
+    --night-gray: #8f99ad;
+
+    /* Layout */
+    --wrap: 1180px;
+    --measure: 70ch;
+    --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+    --band: clamp(3.75rem, 2.5rem + 5vw, 7.5rem);
+    --radius-lg: 18px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 2px rgba(19, 26, 39, 0.05), 0 12px 32px -18px rgba(19, 26, 39, 0.28);
+    --header-h: 72px;
+
+    /* PaperMod variable mapping */
     --gap: 24px;
-    --content-gap: 20px;
-    --nav-width: 1024px;
+    --content-gap: 1.15em;
+    --nav-width: var(--wrap);
     --main-width: 720px;
-    --header-height: 44px;
+    --header-height: var(--header-h);
     --footer-height: 70px;
-    --radius: 8px;
-    --theme: rgb(255, 255, 255);
-    --entry: rgb(255, 255, 255);
-    --primary: rgb(30, 30, 30);
-    --secondary: rgb(108, 108, 108);
-    --tertiary: rgb(214, 214, 214);
-    --gray: rgb(165, 165, 165);
-    --content: rgb(30, 30, 30);
-    --code-block-bg: rgb(28, 29, 33);
-    --code-bg: rgb(245, 245, 245);
-    --border: rgb(238, 238, 238);
-    --darkcolor: #6a7ba2;
-    --lightcolor: #cbd1de;
-    --semibold: 500;
+    --radius: 12px;
+    --theme: var(--paper);
+    --entry: var(--surface);
+    --primary: var(--ink);
+    --secondary: var(--ink-2);
+    --tertiary: var(--line-2);
+    --gray: var(--ink-3);
+    --content: var(--ink);
+    --code-block-bg: var(--night);
+    --code-bg: var(--paper-2);
+    --border: var(--line);
+    --darkcolor: var(--blue);
+    --lightcolor: var(--blue-soft);
+    --semibold: 600;
     --homesize: 16px;
-    --textsize: 18px;
-    --h1size: 25px;
+    --textsize: var(--step-0);
+    --h1size: var(--step-3);
     --entrysize: 15px;
     --headersize: 16px;
     --footersize: 13px;
-    --lineheight: 1.45;
+    --lineheight: 1.7;
     --lineclamp: 8;
-    --marginleft: 26px;
-}
-
-.dark {
-    --theme: rgb(29, 30, 32);
-    --entry: rgb(46, 46, 51);
-    --primary: rgb(218, 218, 219);
-    --secondary: rgb(155, 156, 157);
-    --tertiary: rgb(65, 66, 68);
-    --content: rgb(196, 196, 197);
-    --code-block-bg: rgb(46, 46, 51);
-    --code-bg: rgb(55, 56, 62);
-    --border: rgb(51, 51, 51);
-}
-
-.list {
-    background: var(--code-bg);
-}
-
-.dark.list {
-    background: var(--theme);
+    --marginleft: 0px;
 }

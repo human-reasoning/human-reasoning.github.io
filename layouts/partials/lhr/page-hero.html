@@ -1,0 +1,17 @@
+{{- /* Interior page header. Front matter: `eyebrow` (optional), `lede` (optional; falls back to `description`). */ -}}
+<header class="page-hero">
+  <div class="wrap page-hero__inner">
+    <p class="eyebrow">{{ .Params.eyebrow | default site.Title }}</p>
+    <h1 class="page-hero__title">
+      {{- .Title }}
+      {{- if .Draft }} <span class="draft-badge">Draft</span>{{ end -}}
+    </h1>
+    {{- with (.Params.lede | default .Description) }}
+    <p class="page-hero__lede">{{ . | markdownify }}</p>
+    {{- end }}
+    {{- if not (.Param "hideMeta") }}{{ if eq .Kind "page" }}{{ with partial "post_meta.html" . }}
+    <div class="page-hero__meta">{{ . }}</div>
+    {{- end }}{{ end }}{{ end }}
+  </div>
+  <div class="contact-rule" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</header>

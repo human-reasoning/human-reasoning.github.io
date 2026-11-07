@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Base, utilities and shared components
+   (PaperMod bundles every file in assets/css/extended/ after its own CSS.)
+   ========================================================================== */
+
+html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body.list { background: var(--paper); }
+
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 560;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+}
+
+p, li { text-wrap: pretty; }
+
+::selection { background: var(--blue-soft); color: var(--ink); }
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.site-main { display: block; outline: none; min-height: 50vh; }
+
+.wrap {
+    width: 100%;
+    max-width: calc(var(--wrap) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+.skip-link:focus { top: 0.75rem; color: var(--paper); }
+
+/* Eyebrow label: mono caps, prefixed by two "electrode contacts" (red, blue) */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+.eyebrow::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 12px 0 0 var(--blue);
+    margin-right: 12px;
+}
+.eyebrow--on-dark { color: var(--on-night-2); }
+.eyebrow--on-dark::before { background: var(--night-red); box-shadow: 12px 0 0 var(--night-blue); }
+
+/* Buttons */
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0.85em 1.35em;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.button:hover { background: var(--blue); color: #fff; }
+.button .icon { width: 1.05em; height: 1.05em; transition: transform 0.2s ease; }
+.button:hover .icon { transform: translateX(3px); }
+.button--ghost-dark { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.button--ghost-dark:hover { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-weight: 500;
+    color: var(--blue-ink);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+}
+.text-link .icon { width: 1em; height: 1em; transition: transform 0.2s ease; }
+.text-link:hover { color: var(--red-ink); }
+.text-link:hover .icon { transform: translateX(3px); }
+
+.draft-badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 0.4em;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    background: var(--red-soft);
+    color: var(--red-ink);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Logo mark (inline SVG) */
+.mark__ring--gray { stroke: var(--mark-gray); }
+.mark__ring--red { stroke: var(--red); }
+.mark__ring--blue { stroke: var(--blue); }
+.mark__lens--red { fill: var(--red); }
+.mark__lens--blue { fill: var(--blue); }
+
+/* Electrode "contact rule": a hairline with a run of contacts, used under page titles */
+.contact-rule {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: calc(var(--wrap) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    height: 12px;
+}
+.contact-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--line-2);
+}
+.contact-rule span {
+    position: relative;
+    width: 14px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--paper);
+    border: 1px solid var(--line-2);
+}
+.contact-rule span:nth-child(2) { background: var(--red); border-color: var(--red); }
+.contact-rule span:nth-child(3) { background: var(--red); border-color: var(--red); }
+.contact-rule span:nth-child(6) { background: var(--blue); border-color: var(--blue); }

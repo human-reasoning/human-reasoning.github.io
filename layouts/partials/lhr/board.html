@@ -1,0 +1,57 @@
+{{- /* Minimal chess diagram drawn from a FEN string, in the site's line style.
+     Pieces are circles (echoing the logo): White = outlined, Black = filled; pawns are small dots.
+     Usage: {{ partial "lhr/board.html" (dict "fen" "..." "from" "g8" "to" "e7" "label" "Accessible description") }}
+     "from"/"to" (optional) draw the move being played. */ -}}
+{{- $s := 30 }}{{ $x0 := 16 }}{{ $y0 := 4 }}{{ $half := div $s 2 }}
+{{- $ranks := split (index (split .fen " ") 0) "/" }}
+{{- $fileIdx := dict "a" 0 "b" 1 "c" 2 "d" 3 "e" 4 "f" 5 "g" 6 "h" 7 }}
+<svg class="board" viewBox="0 0 {{ add $x0 (mul 8 $s) 4 }} {{ add $y0 (mul 8 $s) 18 }}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ .label }}">
+  <title>{{ .label }}</title>
+  <g class="board__squares">
+    {{- range $r := seq 0 7 }}{{ range $f := seq 0 7 }}
+    <rect class="board__sq{{ if modBool (add $r $f) 2 }} board__sq--light{{ else }} board__sq--dark{{ end }}" x="{{ add $x0 (mul $f $s) }}" y="{{ add $y0 (mul $r $s) }}" width="{{ $s }}" height="{{ $s }}"/>
+    {{- end }}{{ end }}
+    <rect class="board__edge" x="{{ $x0 }}" y="{{ $y0 }}" width="{{ mul 8 $s }}" height="{{ mul 8 $s }}"/>
+  </g>
+  <g class="board__coords" aria-hidden="true">
+    {{- range $i, $f := slice "a" "b" "c" "d" "e" "f" "g" "h" }}
+    <text x="{{ add $x0 (mul $i $s) $half }}" y="{{ add $y0 (mul 8 $s) 13 }}">{{ $f }}</text>
+    {{- end }}
+    {{- range $r := seq 0 7 }}
+    <text x="{{ sub $x0 8 }}" y="{{ add $y0 (mul $r $s) $half }}" dominant-baseline="central">{{ sub 8 $r }}</text>
+    {{- end }}
+  </g>
+  {{- with .from }}{{ with $.to }}
+  {{- $fx := add $x0 (mul (index $fileIdx (substr $.from 0 1)) $s) $half }}
+  {{- $fy := add $y0 (mul (sub 8 (int (substr $.from 1 1))) $s) $half }}
+  {{- $tx := add $x0 (mul (index $fileIdx (substr $.to 0 1)) $s) $half }}
+  {{- $ty := add $y0 (mul (sub 8 (int (substr $.to 1 1))) $s) $half }}
+  <g class="board__move" aria-hidden="true">
+    <line x1="{{ $fx }}" y1="{{ $fy }}" x2="{{ $tx }}" y2="{{ $ty }}"/>
+    <circle class="board__move-from" cx="{{ $fx }}" cy="{{ $fy }}" r="4"/>
+    <circle class="board__move-to" cx="{{ $tx }}" cy="{{ $ty }}" r="14"/>
+  </g>
+  {{- end }}{{ end }}
+  <g class="board__pieces" aria-hidden="true">
+    {{- range $r, $rank := $ranks }}
+    {{- $f := 0 }}
+    {{- range $c := split $rank "" }}
+    {{- if findRE "^[1-8]$" $c }}
+    {{- $f = add $f (int $c) }}
+    {{- else }}
+    {{- $cx := add $x0 (mul $f $s) $half }}{{ $cy := add $y0 (mul $r $s) $half }}
+    {{- $side := cond (eq $c (upper $c)) "w" "b" }}
+    {{- if eq (lower $c) "p" }}
+    <circle class="piece piece--{{ $side }} piece--pawn" cx="{{ $cx }}" cy="{{ $cy }}" r="5"/>
+    {{- else }}
+    <g class="piece piece--{{ $side }}">
+      <circle cx="{{ $cx }}" cy="{{ $cy }}" r="10.5"/>
+      <text x="{{ $cx }}" y="{{ $cy }}" dominant-baseline="central">{{ upper $c }}</text>
+    </g>
+    {{- end }}
+    {{- $f = add $f 1 }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+  </g>
+</svg>

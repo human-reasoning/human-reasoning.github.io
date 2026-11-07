@@ -1,7 +1,7 @@
 {{- define "main" }}
 
-<header class="page-header">
-</header>
+{{- partial "lhr/page-hero.html" . }}
+<div class="wrap page-body">
 
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- if site.Params.ShowAllPagesInArchive }}
@@ -49,4 +49,5 @@
 {{- end }}
 {{- end }}
 
+</div>
 {{- end }}

@@ -1,0 +1,16 @@
+{{- /* The lab's Euler-diagram logo, redrawn as SVG (geometry measured from static/logo.png).
+     Usage: {{ partial "lhr/mark.html" (dict "id" "header" "class" "brand__mark") }}
+     "id" must be unique per page because the mark uses a clipPath. */ -}}
+{{- $id := printf "lhr-mark-%s" (.id | default "a") -}}
+<svg class="mark {{ .class }}" viewBox="15 15.5 73 57.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs><clipPath id="{{ $id }}"><circle cx="50" cy="50" r="21.8"/></clipPath></defs>
+  <g clip-path="url(#{{ $id }})">
+    <circle class="mark__lens mark__lens--red" cx="32.6" cy="32.6" r="16"/>
+    <circle class="mark__lens mark__lens--blue" cx="74.75" cy="50" r="11.6"/>
+  </g>
+  <g fill="none" stroke-width="1.6">
+    <circle class="mark__ring mark__ring--gray" cx="50" cy="50" r="21.8"/>
+    <circle class="mark__ring mark__ring--red" cx="32.6" cy="32.6" r="16"/>
+    <circle class="mark__ring mark__ring--blue" cx="74.75" cy="50" r="11.6"/>
+  </g>
+</svg>

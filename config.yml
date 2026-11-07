@@ -30,9 +30,13 @@ menu:
         - name: Join
           url: join/
           weight: 6
+          params:
+            cta: true
 
 params:
-    description: "This website hosts Moritz-Maria von Igelfeld's research papers, books, course materials, data, curriculum vitae, and contact information."
+    description: "The Laboratory for Human Reasoning is a cognitive neuroscience lab studying the neural basis of human reasoning with human intracranial EEG, eye tracking, and computational neural models."
+    footer:
+        tagline: "A cognitive neuroscience lab dedicated to understanding the neural basis of human reasoning."
     author:
     # googleAnalyticsID: "G-XXXXX"
     DateFormat: "January 2006"
@@ -55,10 +59,11 @@ params:
     UseHugoToc: true
     comments: false
     math: true
+    # Home page content now lives in content/_index.md (layouts/index.html).
     profileMode:
-          enabled: true
+          enabled: false
           title: Laboratory for Human Reasoning
-          subtitle: "We are a 🔬 cognitive neuroscience lab dedicated to understanding the neural basis of human 🤔 reasoning and 🔗 association. We use 🧩 cognitive tasks coupled with 🧠 neural and 👁️ behavioral recordings to investigate phenomena like 🔎 logical inference and 🎯 strategic planning. If you've ever wondered how the mind thinks its way through a game of ♟️ chess, so do we!"
+          subtitle: "We are a cognitive neuroscience lab dedicated to understanding the neural basis of human reasoning and association. We use cognitive tasks coupled with neural and behavioral recordings to investigate phenomena like logical inference and strategic planning. If you've ever wondered how the mind thinks its way through a game of chess, so do we!"
           imageUrl: "logo.png"
           imageWidth: 160
           imageHeight: 160

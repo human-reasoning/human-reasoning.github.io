@@ -1,7 +1,9 @@
 {{ define "title" }}404{{ end }}
 {{ define "main" }}
-  <div class="not-found">
+  <section class="not-found wrap">
+    <p class="eyebrow">Error 404</p>
     <h1>Page not found</h1>
     <p>Sorry, the requested page could not be found.</p>
-  </div>
+    <a class="button" href="{{ "" | relLangURL }}">Back to the home page</a>
+  </section>
 {{ end }}
