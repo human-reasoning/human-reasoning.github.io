@@ -24,13 +24,32 @@ mission:
 approach:
   eyebrow: "How we work"
   title: "Three tightly linked efforts, running in parallel"
+  # Label on the arrow that runs from the last step back to the second.
+  loop: "Update the model"
+  # art: which drawing to show (layouts/partials/lhr/strategy-<art>.html); alt describes it.
+  # key: legend entries under the drawing (marks: node, fibre, exc, inh, rec, sim).
   items:
     - title: "Map"
       text: "We use human neuroimaging to construct structural connectivity maps of the brain circuits that support reasoning."
+      art: "map"
+      alt: "Diagram: four brain regions linked by bundles of white-matter fibers."
+      key:
+        - { mark: "node", label: "Region" }
+        - { mark: "fibre", label: "Connection" }
     - title: "Model"
       text: "We implement neural models on top of these structural circuits to simulate reasoning computations."
+      art: "model"
+      alt: "Diagram: the same four regions as a neural model. Excitatory connections end in arrows and inhibitory connections end in bars; one region also inhibits itself."
+      key:
+        - { mark: "exc", label: "Excitatory" }
+        - { mark: "inh", label: "Inhibitory" }
     - title: "Test"
       text: "We iteratively test and update these models against empirical human behavioral and neural data collected during reasoning tasks."
+      art: "test"
+      alt: "Diagram: the four regions placed on a side view of the brain, two of them reached by depth electrodes, above a recorded trace and the model's simulated trace."
+      key:
+        - { mark: "rec", label: "Recorded" }
+        - { mark: "sim", label: "Simulated" }
 
 origins:
   eyebrow: "An ancient question"

@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Home page: approach section (Map, Model, Test)
+   Each step has a drawn panel (layouts/partials/lhr/strategy-*.html). Arrows
+   run from panel to panel, and the loop runs from Test back to Model.
+   ========================================================================== */
+
+.pillars {
+    --flow-gap: clamp(2rem, 3.6vw, 3.5rem);
+    --panel-ratio: 0.7222;          /* 260 / 360, the panels' viewBox */
+    --flow: var(--ink-3);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--flow-gap);
+    row-gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.pillars--loop { margin-top: 3.5rem; }   /* room for the return arc above the panels */
+
+/* Rows (panel with key, number, title, text) are shared across the steps via subgrid */
+.pillar {
+    position: relative;
+    container-type: inline-size;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+}
+
+.pillar__panel { margin: 0; }
+.pillar__art {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.pillar__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.1rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+.pillar__key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+.pillar__index { display: block; margin-top: 1.75rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--ink-3); }
+.pillar__title { margin: 0.4rem 0 0.75rem; font-size: var(--step-3); font-weight: 520; line-height: 1.05; }
+.pillar__text { margin: 0; max-width: 34ch; color: var(--ink-2); line-height: 1.65; }
+.pillar__text p { margin: 0; }
+
+/* The drawings ------------------------------------------------------------ */
+.strategy-art { display: block; width: 100%; height: auto; }
+.strategy-art .node { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.75; }
+.strategy-art .fibres { fill: none; stroke: var(--mark-gray); stroke-width: 1.1; stroke-opacity: 0.55; stroke-linecap: round; }
+.strategy-art .syn { fill: none; stroke-width: 2; stroke-linecap: round; }
+.strategy-art .syn--exc { stroke: var(--blue); }
+.strategy-art .head--exc { fill: var(--blue); }
+.strategy-art .syn--inh { stroke: var(--red); }
+.strategy-art .bar { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; }
+
+.strategy-art .brain { fill: var(--paper); stroke: var(--ink-3); stroke-width: 1.5; stroke-linejoin: round; }
+.strategy-art .cerebellum,
+.strategy-art .stem { fill: var(--paper-2); stroke: var(--ink-3); stroke-width: 1.25; stroke-linejoin: round; }
+.strategy-art .folia { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-linecap: round; }
+.strategy-art .sulci { fill: none; stroke: var(--line-2); stroke-width: 1.25; stroke-linecap: round; }
+.strategy-art .fissures { fill: none; stroke: var(--ink-3); stroke-opacity: 0.55; stroke-width: 1.35; stroke-linecap: round; }
+.strategy-art .site { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.25; }
+.strategy-art .site--on { stroke: var(--ink); stroke-width: 1.75; }
+.strategy-art .shaft { stroke: var(--ink-2); stroke-width: 1.25; }
+.strategy-art .contact { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1; }
+.strategy-art .contact--on { fill: var(--ink); stroke: var(--ink); }
+.strategy-art .baseline { stroke: var(--line); stroke-width: 1; }
+.strategy-art .trace-rec { fill: none; stroke: var(--ink-3); stroke-width: 1.1; stroke-linejoin: round; }
+.strategy-art .trace-sim { fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-opacity: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Legend glyphs */
+.strategy-key { width: 22px; height: 10px; flex: none; overflow: visible; }
+.strategy-key .node { stroke-width: 1.4; }
+.strategy-key .fibres { stroke-opacity: 0.8; stroke-width: 1; }
+.strategy-key .syn { stroke-width: 1.6; }
+.strategy-key .bar { stroke-width: 1.8; }
+.strategy-key .trace-rec { stroke-width: 1.2; }
+.strategy-key .trace-sim { stroke-width: 1.6; }
+
+/* Arrows between panels --------------------------------------------------- */
+.pillar__next,
+.pillar__return,
+.pillar__return-in { position: absolute; pointer-events: none; }
+
+.pillar__next {
+    top: calc(100cqw * var(--panel-ratio) / 2);
+    left: calc(100% + 8px);
+    width: calc(var(--flow-gap) - 16px);
+    border-top: 1.5px solid var(--flow);
+    transform: translateY(-0.75px);
+}
+.pillar__next::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: -6.25px;
+    border-left: 8px solid var(--flow);
+    border-block: 5px solid transparent;
+}
+
+/* The loop: from the top of Test, over, and down into Model */
+.pillar__return {
+    right: 50%;
+    bottom: calc(100% + 9px);
+    width: calc(100% + var(--flow-gap));
+    height: 2.4rem;
+    border: 1.5px solid var(--flow);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+}
+.pillar__return::after {
+    content: "";
+    position: absolute;
+    left: -6.25px;
+    bottom: -9px;
+    border-top: 8px solid var(--flow);
+    border-inline: 5px solid transparent;
+}
+.pillar__return-label {
+    position: absolute;
+    left: 50%;
+    top: -0.75px;
+    transform: translate(-50%, -50%);
+    padding: 0.15rem 0.7rem;
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink-2);
+}
+.pillar__return-in { display: none; }
+
+/* Phones and tablets: steps stacked, arrows run down, the loop runs up the right side */
+@media (max-width: 880px) {
+    .pillars {
+        --flow-gap: 3.75rem;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--flow-gap);
+    }
+    .pillars--loop { margin-top: 0; }
+    .pillar {
+        --panel-w: min(100cqw - 2.25rem, 27rem);
+        display: block;
+        grid-row: auto;
+    }
+    .pillar__panel { display: block; width: var(--panel-w); margin: 0; }
+    .pillar__index { margin-top: 1.5rem; }
+    .pillar__text { max-width: var(--panel-w); }
+
+    .pillar__next {
+        top: calc(100% + 10px);
+        left: calc(var(--panel-w) / 2);
+        width: 0;
+        height: calc(var(--flow-gap) - 20px);
+        border-top: 0;
+        border-left: 1.5px solid var(--flow);
+        transform: translateX(-0.75px);
+    }
+    .pillar__next::after {
+        right: auto;
+        top: auto;
+        left: -6.25px;
+        bottom: -1px;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 8px solid var(--flow);
+        border-bottom: 0;
+    }
+
+    /* Lower half of the loop, drawn by Test: from its panel, right, then up */
+    .pillar__return {
+        right: auto;
+        bottom: auto;
+        left: calc(var(--panel-w) + 6px);
+        top: calc(-1 * var(--flow-gap));
+        width: 1.1rem;
+        height: calc(var(--flow-gap) + var(--panel-w) * var(--panel-ratio) / 2);
+        border: 0;
+        border-right: 1.5px solid var(--flow);
+        border-bottom: 1.5px solid var(--flow);
+        border-radius: 0 0 12px 0;
+    }
+    .pillar__return::after { display: none; }
+    .pillar__return-label {
+        left: 100%;
+        top: 50%;
+        transform: translate(calc(-50% + 0.75px), -50%) rotate(180deg);
+        writing-mode: vertical-rl;
+        padding: 0.6rem 0.1rem;
+    }
+
+    /* Upper half, drawn by Model: up the right side and into its panel */
+    .pillar__return-in {
+        display: block;
+        left: calc(var(--panel-w) + 6px);
+        top: calc(var(--panel-w) * var(--panel-ratio) / 2);
+        bottom: 0;
+        width: 1.1rem;
+        border-top: 1.5px solid var(--flow);
+        border-right: 1.5px solid var(--flow);
+        border-radius: 0 12px 0 0;
+        transform: translateY(-0.75px);
+    }
+    .pillar__return-in::after {
+        content: "";
+        position: absolute;
+        left: -6px;
+        top: -6.25px;
+        border-right: 8px solid var(--flow);
+        border-block: 5px solid transparent;
+    }
+}

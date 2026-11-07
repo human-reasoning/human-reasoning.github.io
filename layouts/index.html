@@ -48,9 +48,27 @@
       <p class="eyebrow">{{ .eyebrow }}</p>
       <h2 id="approach-title">{{ .title }}</h2>
     </header>
-    <ol class="pillars">
+    {{- /* Each step can carry a panel (layouts/partials/lhr/strategy-<art>.html) with a key.
+           Arrows join the panels; "loop" draws the return from the last step to the second. */}}
+    {{- $loop := .loop }}{{ $n := len .items }}
+    <ol class="pillars{{ with $loop }} pillars--loop{{ end }}">
       {{- range $i, $item := .items }}
       <li class="pillar pillar--{{ add $i 1 }}">
+        {{- with $item.art }}
+        {{- $art := printf "lhr/strategy-%s.html" . }}
+        {{- if not (templates.Exists (printf "partials/%s" $art)) }}{{ errorf "Home page approach panel not found: layouts/partials/%s" $art }}{{ end }}
+        <figure class="pillar__panel">
+          <div class="pillar__art">{{ partial $art $item.alt }}</div>
+          {{- with $item.key }}
+          <figcaption class="pillar__key">
+            {{- range . }}<span>{{ partial "lhr/strategy-key.html" .mark }}{{ .label }}</span>{{ end }}
+          </figcaption>
+          {{- end }}
+        </figure>
+        {{- end }}
+        {{- if lt (add $i 1) $n }}<span class="pillar__next" aria-hidden="true"></span>{{ end }}
+        {{- if and $loop (eq $i 1) (gt $n 2) }}<span class="pillar__return-in" aria-hidden="true"></span>{{ end }}
+        {{- if and $loop (eq (add $i 1) $n) (gt $n 2) }}<span class="pillar__return" aria-hidden="true"><span class="pillar__return-label">{{ $loop }}</span></span>{{ end }}
         <span class="pillar__index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
         <h3 class="pillar__title">{{ $item.title }}</h3>
         <p class="pillar__text">{{ $item.text | markdownify }}</p>
