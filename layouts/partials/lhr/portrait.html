@@ -1,0 +1,20 @@
+{{- /* A circular portrait for the People page, ringed like the logo's circles.
+     Context: dict "person" (name, photo, optional photoAnchor) and "size" (display diameter in px).
+     The photo is cropped square from the top (or photoAnchor: Center, Smart, ...); without a photo,
+     the person's initials stand in. */ -}}
+{{- $p := .person }}
+{{- $d := .size }}
+<div class="portrait">
+  {{- with $p.photo }}
+  {{- with resources.Get . }}
+  {{- $anchor := $p.photoAnchor | default "Top" }}
+  {{- $one := .Fill (printf "%dx%d %s webp q82" $d $d $anchor) }}
+  {{- $two := .Fill (printf "%dx%d %s webp q82" (mul $d 2) (mul $d 2) $anchor) }}
+  <img src="{{ $two.RelPermalink }}" srcset="{{ $one.RelPermalink }} 1x, {{ $two.RelPermalink }} 2x" width="{{ $d }}" height="{{ $d }}" alt="Portrait of {{ $p.name }}" decoding="async">
+  {{- else }}
+  {{- errorf "People: photo for %q not found: assets/%s" $p.name . }}
+  {{- end }}
+  {{- else }}
+  <span class="portrait__initials" aria-hidden="true">{{ range first 2 (split $p.name " ") }}{{ substr . 0 1 }}{{ end }}</span>
+  {{- end }}
+</div>
