@@ -217,6 +217,73 @@
 </section>
 {{- end }}
 
+{{- with $p.landscape }}
+<section class="band band--landscape" aria-labelledby="landscape-title">
+  <div class="wrap">
+    <header class="section-head landscape__head">
+      {{- with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h2 id="landscape-title">{{ .title | markdownify }}</h2>
+      {{- with .text }}<p class="landscape__lede">{{ . | markdownify }}</p>{{ end }}
+    </header>
+
+    {{- with .figure }}
+    {{- $labels := slice }}{{ range $p.landscape.terms }}{{ $labels = $labels | append .label }}{{ end }}
+    <figure class="landscape">
+      <div class="landscape__stage">
+        {{- with resources.Get .image }}
+        {{- $m := .Resize "1200x webp q80" }}{{ $l := .Resize (printf "%dx webp q80" .Width) }}
+        <img class="landscape__surface" src="{{ $l.RelPermalink }}" srcset="{{ $m.RelPermalink }} 1200w, {{ $l.RelPermalink }} {{ .Width }}w" sizes="(max-width: 1260px) 100vw, 1180px" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $p.landscape.figure.alt }}" loading="lazy" decoding="async">
+        {{- else }}
+        {{- errorf "Home page landscape image not found in assets/: %s" .image }}
+        {{- end }}
+        {{- if ge (len $labels) 3 }}{{ partial "lhr/landscape.html" (dict "labels" $labels) }}{{ end }}
+      </div>
+      {{- with .caption }}<figcaption class="landscape__caption">{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+
+    <div class="landscape__body">
+      {{- with .terms }}
+      <dl class="landscape__terms">
+        {{- range $i, $t := . }}
+        <div class="landscape__term">
+          <dt>{{ partial "lhr/landscape-key.html" $i }}{{ $t.label }}</dt>
+          <dd>{{ $t.text | markdownify }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+      {{- end }}
+      {{- with .steps }}
+      <div class="landscape__steps">
+        {{- with .title }}<p class="landscape__steps-title">{{ . }}</p>{{ end }}
+        <ol>
+          {{- range $i, $s := .items }}
+          <li><span class="landscape__step-index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>{{ $s | markdownify }}</li>
+          {{- end }}
+        </ol>
+      </div>
+      {{- end }}
+    </div>
+
+    {{- if or .thesis .reading }}
+    <div class="landscape__close">
+      {{- with .thesis }}<p class="landscape__thesis">{{ . | markdownify }}</p>{{ end }}
+      {{- with .reading }}
+      <div class="landscape__reading">
+        {{- with .title }}<p class="landscape__reading-title">{{ . }}</p>{{ end }}
+        <ul>
+          {{- range .items }}
+          <li>{{ .text | markdownify }}{{ with .doi }} <a href="https://doi.org/{{ . }}" rel="noopener">doi:{{ . }}</a>{{ end }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
 <section class="band band--closing">
   <div class="wrap closing">
     {{- with $p.methods }}

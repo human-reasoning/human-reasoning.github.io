@@ -168,6 +168,38 @@ apollo:
       - label: "ARG90"
         text: "At exactly ±90° the answer, ±1, is too big for the word, so the routine returns the largest value a word can hold instead."
 
+landscape:
+  eyebrow: "How we think about it"
+  title: "In the brain, reasoning is a trajectory across a neural subspace."
+  text: "So how does the brain do it? We can think of it geometrically. Each well in this landscape is a step in the reasoning process, and the path moves from one step to the next."
+  figure:
+    image: "images/landscape/surface.png"
+    alt: "Illustration: a curved surface with four wells, the third much deeper than the others. A dashed path of arrows runs from a dot in the first well through the second and third wells to a dot in the fourth. Labels mark a dot as a representation, an arrow as an operation and the surface as the grammar."
+    caption: "An illustrative landscape, not measured data."
+  # The first three labels are drawn on the figure, in this order.
+  terms:
+    - label: "Representation"
+      text: "Each dot is a representation: a compressed state of the problem."
+    - label: "Operation"
+      text: "Each arrow is an operation, which transforms one representation into the next."
+    - label: "Grammar"
+      text: "The surface itself is the grammar: the rules and priors that make some operations easy and others hard."
+  steps:
+    title: "One path through the wells"
+    items:
+      - "Start with raw information"
+      - "Prune it to what's relevant"
+      - "Pull in a schema from memory and operate on it"
+      - "Search and evaluate, then settle on an answer"
+  thesis: "Reasoning, then, is the trajectory of representations and operations across its grammar."
+  reading:
+    title: "Further reading"
+    items:
+      - text: "Momennejad, I. (2026). Algorithmic grammar of flexible cognition: A walk through latent operations. *PsyArXiv* (preprint)."
+        doi: "10.31234/osf.io/cjv3g_v1"
+      - text: "Kazanina, N., & Poeppel, D. (2023). The neural ingredients for a language of thought are available. *Trends in Cognitive Sciences*, 27(11), 996–1007."
+        doi: "10.1016/j.tics.2023.07.012"
+
 methods:
   eyebrow: "Methods"
   items:
