@@ -1,8 +1,8 @@
 {{- define "main" }}
 {{- /* Projects: a grid of project cards. Each project is a page in content/projects/ with
-     front matter `reasoning` (the kind of reasoning), `question`, `summary`, `figure` (a schematic in
-     layouts/partials/lhr/project-figure-<figure>.html) and optional `status`.
-     Projects are listed by `weight`. */ -}}
+     front matter `summary`, `figure` (a schematic in layouts/partials/lhr/project-figure-<figure>.html),
+     `figureAlt` and optional `status` (a small label above the title). Projects are listed by `weight`.
+     Any body text in content/projects/_index.md appears above the cards. */ -}}
 
 {{- partial "lhr/page-hero.html" . }}
 
@@ -15,8 +15,8 @@
 
   {{- with .RegularPages.ByWeight }}
   <ol class="projects" role="list">
-    {{- range $i, $p := . }}
-    <li>{{ partial "lhr/project-card.html" (dict "page" $p "index" (add $i 1)) }}</li>
+    {{- range . }}
+    <li>{{ partial "lhr/project-card.html" (dict "page" .) }}</li>
     {{- end }}
   </ol>
   {{- end }}

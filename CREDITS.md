@@ -28,14 +28,16 @@ distributed under their own licenses.
 
 ## Portrait photograph (`assets/images/peirce/`)
 
-- Charles Sanders Peirce, portrait photograph (undated). NOAA Photo Library, image `theb3558`, via
-  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Charles_Sanders_Peirce_theb3558.jpg).
-- Public domain: tagged PD-USGov-NOAA (a work of the U.S. federal government; Peirce worked for the
-  U.S. Coast and Geodetic Survey). The photograph is also far older than any copyright term.
-- A colourised, retouched version circulates online; it is not used here, because the colourist and
-  their terms are unknown.
-- `fade.jpg`: the oval vignette down to the shoulders, toned to the same warm monochrome as the
-  Rembrandt. On pages with `heroArt: peirce` it is faded along a matching oval behind the title with CSS.
+- Napoleon Sarony, portrait of Charles Sanders Peirce, 1891. New York Public Library, via
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Charles_Sanders_Peirce.jpg)
+  (full-resolution NYPL scan).
+- Public domain: published before 1931, and Sarony died in 1896 (Commons tags PD-old-100-expired and
+  the Public Domain Mark).
+- A colourised, retouched version of the same photograph circulates online; it is not used here,
+  because the colourist and their terms are unknown.
+- `fade.jpg`: head and shoulders, toned to the same warm monochrome as the Rembrandt, the pale studio
+  ground mapped to the site's paper. On pages with `heroArt: peirce` it is faded along an oval behind
+  the title with CSS.
 - The credit is a small line at the foot of those pages (`layouts/partials/footer.html`).
 
 ## Battle of Ilipa drawing (`layouts/partials/lhr/ilipa.html`)

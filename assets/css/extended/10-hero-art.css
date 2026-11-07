@@ -27,28 +27,36 @@
     mask-image: radial-gradient(closest-side, #000 22%, transparent 80%);
 }
 
-/* Rembrandt: a warm monochrome crop, multiplied into the paper; its face starts
-   just where the page title ends */
+/* Rembrandt: a warm monochrome crop, multiplied into the paper; Aristotle's face sits just
+   past the page title, Homer's bust fading out behind it. A wide oval fade, graded in several
+   steps, centred on his head and shoulder; the header box itself fades top and bottom, so the
+   painting never meets its edges in a hard line. */
+.page-hero__motif--rembrandt {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 68%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 68%, transparent);
+}
 .page-hero__motif--rembrandt > img {
-    --offset: clamp(20px, 4vw, 70px);
-    height: 125%;
+    --offset: 0px;
+    top: calc(50% + 2.5rem);        /* face level with the title */
+    height: 150%;
     width: auto;
-    opacity: 0.28;
+    opacity: 0.32;
     mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(47% 56% at 52% 42%, #000 16%, rgba(0, 0, 0, 0.82) 36%, rgba(0, 0, 0, 0.52) 58%, rgba(0, 0, 0, 0.22) 79%, transparent 100%);
+    mask-image: radial-gradient(47% 56% at 52% 42%, #000 16%, rgba(0, 0, 0, 0.82) 36%, rgba(0, 0, 0, 0.52) 58%, rgba(0, 0, 0, 0.22) 79%, transparent 100%);
 }
 
-/* Peirce: the same warm monochrome, a portrait photograph this time, head and shoulders; he
-   looks back toward the page title, his face starting just past its end. A soft oval fade,
-   echoing the photograph's own vignette, replaces the tighter round one. */
+/* Peirce: Sarony's 1891 portrait in the same warm monochrome, head and shoulders, just past the
+   page title; he looks out across the header. A soft oval fade centred on his head. */
 .page-hero__motif--peirce > img {
-    --offset: clamp(60px, 7.5vw, 110px);
+    --offset: clamp(80px, 9vw, 120px);
     top: calc(50% + 0.9rem);        /* a little low, so the hair clears the top of the header */
     height: 128%;
     width: auto;
-    opacity: 0.3;
+    opacity: 0.12;
     mix-blend-mode: multiply;
-    -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 92%);
-    mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 92%);
+    -webkit-mask-image: radial-gradient(55% 52% at 48% 42%, #000 50%, transparent 100%);
+    mask-image: radial-gradient(55% 52% at 48% 42%, #000 50%, transparent 100%);
 }
 
 /* Ilipa: thin line art, softened like an old print, from the title toward the
@@ -61,7 +69,7 @@
     top: auto;
     bottom: 0.4rem;
     transform: none;
-    opacity: 0.3;
+    opacity: 0.15;
     filter: blur(0.9px);
     -webkit-mask-image: radial-gradient(62% 85% at 50% 50%, #000 55%, transparent 100%);
     mask-image: radial-gradient(62% 85% at 50% 50%, #000 55%, transparent 100%);
@@ -102,8 +110,14 @@ path.ilipa__advance { marker-end: url(#ilipa-head-ink); }
         width: 72vw;
         height: auto;
     }
-    .page-hero__motif--rembrandt > img,
-    .page-hero__motif--peirce > img { opacity: 0.22; }
+    .page-hero__motif--rembrandt > img {
+        top: 50%;
+        opacity: 0.26;
+        /* the image is shorter here and sits inside the header: fade out fully before its top edge */
+        -webkit-mask-image: radial-gradient(48% 45% at 52% 45%, #000 16%, rgba(0, 0, 0, 0.82) 36%, rgba(0, 0, 0, 0.52) 58%, rgba(0, 0, 0, 0.22) 79%, transparent 100%);
+        mask-image: radial-gradient(48% 45% at 52% 45%, #000 16%, rgba(0, 0, 0, 0.82) 36%, rgba(0, 0, 0, 0.52) 58%, rgba(0, 0, 0, 0.22) 79%, transparent 100%);
+    }
+    .page-hero__motif--peirce > img { opacity: 0.1; }
     /* line art would cross the text on a narrow header, so it is left out on phones */
     .page-hero__motif--ilipa { display: none; }
 }
