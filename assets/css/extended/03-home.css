@@ -89,70 +89,16 @@
 /* Section bands ----------------------------------------------------------- */
 .band { padding-block: var(--band); }
 /* Science sections sit on the night ground, alternating with the paper-ground "classics" */
-.band--approach, .band--landscape { background: var(--night); color: var(--on-night); }
-.band--approach .section-head h2, .band--landscape .section-head h2 { color: var(--on-night); }
+.band--science { background: var(--night); color: var(--on-night); }
+.band--science .section-head h2 { color: var(--on-night); }
 
 .section-head { max-width: 46rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
 .section-head h2 { margin: 0; font-size: var(--step-3); line-height: 1.1; }
-
-/* Mission */
-.mission {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5.5rem);
-    align-items: end;
-}
-.mission__statement {
-    margin: 0;
-    font-size: var(--step-3);
-    font-weight: 460;
-    line-height: 1.16;
-    letter-spacing: -0.018em;
-}
-.mission__statement p { margin: 0; }
-.mission__body p { margin: 0 0 1.5rem; font-size: var(--step-1); line-height: 1.6; color: var(--ink-2); }
-
-/* Approach (Map, Model, Test): see 08-approach.css */
-
-/* Closing band: methods + join */
-.closing {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
-}
-.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.55em 1em;
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    background: var(--surface);
-    font-size: 0.97rem;
-    color: var(--ink);
-}
-.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
-.chip:nth-child(even)::before { background: var(--blue); }
-
-.closing__join {
-    padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-}
-.closing__title { margin: 0 0 0.75rem; font-size: var(--step-2); line-height: 1.2; }
-.closing__title p { margin: 0; }
-.closing__join > p { margin: 0 0 1.5rem; color: var(--ink-2); }
 
 /* Responsive -------------------------------------------------------------- */
 @media (max-width: 960px) {
     .hero__grid { grid-template-columns: 1fr; }
     .hero__art { order: -1; max-width: 360px; justify-self: start; margin-left: -0.5rem; }
-    .mission, .closing { grid-template-columns: 1fr; }
-    .mission { align-items: start; }
 }
 
 @media (max-width: 720px) {

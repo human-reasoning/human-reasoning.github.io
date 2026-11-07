@@ -1,6 +1,6 @@
 /* ==========================================================================
    Interior pages: a faint historical motif behind the page title
-   (front matter `heroArt: rembrandt | ilipa`). The motif sits toward the
+   (front matter `heroArt: rembrandt | peirce | ilipa`). The motif sits toward the
    title and fades out before the circle outlines on the right; its credit
    is a quiet line at the foot of the page.
    ========================================================================== */
@@ -34,6 +34,16 @@
     height: 125%;
     width: auto;
     opacity: 0.28;
+    mix-blend-mode: multiply;
+}
+
+/* Peirce: the same warm monochrome, a portrait photograph this time; he looks back toward
+   the page title, his face starting just past its end */
+.page-hero__motif--peirce > img {
+    --offset: clamp(80px, 12.5vw, 160px);
+    height: 118%;
+    width: auto;
+    opacity: 0.3;
     mix-blend-mode: multiply;
 }
 
@@ -88,7 +98,8 @@ path.ilipa__advance { marker-end: url(#ilipa-head-ink); }
         width: 72vw;
         height: auto;
     }
-    .page-hero__motif--rembrandt > img { opacity: 0.22; }
+    .page-hero__motif--rembrandt > img,
+    .page-hero__motif--peirce > img { opacity: 0.22; }
     /* line art would cross the text on a narrow header, so it is left out on phones */
     .page-hero__motif--ilipa { display: none; }
 }

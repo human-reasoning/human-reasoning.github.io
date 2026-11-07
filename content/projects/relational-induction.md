@@ -1,12 +1,11 @@
 ---
-title: "Relational induction"
+title: "Compositional rule induction"
 weight: 1
 # Card only for now: listed on the Projects page, no page of its own yet.
 build: { list: always, render: never, publishResources: false }
 reasoning: "Induction"
-question: "How does the brain find the rule that links a set of patterns?"
-summary: "Participants solve small picture puzzles: a 2 × 2 grid of tiles that differ in shape, size and shade, with the last tile missing. Choosing which of two tiles completes the grid means working out how each feature changes across the rows and down the columns. Recording cortical activity alongside eye movements, we follow how looking and neural activity unfold between question and answer."
+question: "How does the brain discover the rule behind a pattern?"
+summary: "Participants pick which of two tiles completes a small grid of shapes. Every puzzle is generated from known relations between shape, size and shade, so we know exactly what each one asks the solver to infer, which is rare in studies of matrix reasoning. That lets us ask whether the brain represents each relation separately and composes them into a rule, and follow how gaze and cortical activity build toward an answer, millisecond by millisecond."
 figure: "matrix"
 figureAlt: "A 2 by 2 grid of shapes with the lower-right tile missing, beside two candidate tiles."
-methods: ["Intracranial EEG", "Eye tracking"]
 ---

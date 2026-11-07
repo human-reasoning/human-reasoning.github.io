@@ -71,22 +71,6 @@
 }
 .project__summary { margin: 0; font-size: 0.97rem; line-height: 1.65; color: var(--ink-2); }
 .project__question p, .project__summary p { margin: 0; }
-.project__methods {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: auto 0 0;
-    padding: 0.6rem 0 0;
-    list-style: none;
-}
-.project__methods li {
-    margin: 0;
-    padding: 0.22rem 0.6rem;
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    font-size: 0.78rem;
-    color: var(--ink-2);
-}
 
 /* Task schematics: thin ink line, the logo's red and blue as the only colours */
 .pfig { overflow: visible; }

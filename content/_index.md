@@ -13,18 +13,50 @@ hero:
       url: "join/"
       style: "ghost"
 
-mission:
-  eyebrow: "Our mission"
-  statement: "To construct a faithful computational model of the mesoscale neural dynamics of reasoning in the human brain."
-  text: "We are building toward a future in which the neural computations underlying reasoning can be formally described and used to inform clinical and technological innovation."
-  link:
-    label: "About the lab"
-    url: "about/"
+chess:
+  eyebrow: "Strategic planning"
+  statement: "Ever wondered how the mind plays chess? So do we!"
+  text: "Leipzig, 1960: world champion Mikhail Tal reaches for his knight as 17-year-old Bobby Fischer studies the board. Every move is a small act of inference and planning, the kind of reasoning we study in the brain."
+  photo:
+    src: "images/bundesarchiv-bild-183-76052-0335-tal-fischer-1960.jpg"
+    alt: "Black-and-white photograph of a tournament chess game. Bobby Fischer, hand pressed to his forehead, watches Mikhail Tal move a piece. Name placards for the USA and the Soviet Union and a chess clock sit on the table, and a crowd of spectators stands behind them."
+    caption: "Mikhail Tal vs. Bobby Fischer, Chess Olympiad, Leipzig, 1960"
+    credit: "Bundesarchiv, Bild 183-76052-0335 / Kohls, Ulrich"
+    source: "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-76052-0335,_Schacholympiade,_Tal_(UdSSR)_gegen_Fischer_(USA).jpg"
+    license: "CC BY-SA 3.0 DE"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  board:
+    # Position after 7...Ne7, the move Tal is playing in the photograph.
+    fen: "rnbqk2r/pp2nppp/4p3/b2pP3/1P1p2Q1/P1N5/2P2PPP/R1B1KBNR w KQkq - 1 8"
+    from: "g8"
+    to: "e7"
+    label: "Chess diagram: the position after 7...Ne7 in Fischer vs. Tal, Leipzig Olympiad 1960. Black's knight has just moved from g8 to e7."
+    title: "The position on the board"
+    game: "Fischer – Tal, Leipzig Olympiad 1960 · drawn"
+    moves: "1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Ba5 6.b4 cxd4 7.Qg4 Ne7"
 
-approach:
-  eyebrow: "How we work"
-  title: "Three tightly linked efforts, running in parallel"
-  # Label on the arrow that runs from the last step back to the second.
+# "How we think about it" and "How we work", drawn as one figure in the manner of a journal
+# figure: panel a is the landscape, panels b-d are the three linked efforts, and the legend
+# underneath explains each panel.
+science:
+  eyebrow: "How we think about it · How we work"
+  title: "In the brain, reasoning is a trajectory across a neural subspace."
+  text: "So how does the brain do it? We can think of it geometrically: each well in this landscape is a step in the reasoning process, and the path moves from one step to the next. To study it, we run three tightly linked efforts in parallel."
+  # Legend title, after "Fig. 1 |"
+  caption: "How we think about reasoning, and how we study it."
+  landscape:
+    title: "Reasoning as a trajectory"
+    image: "images/landscape/surface.png"
+    alt: "Illustration: a curved surface with four wells, the third much deeper than the others. A dashed path of arrows runs from a dot in the first well through the second and third wells to a dot in the fourth. Labels mark a dot as a representation, an arrow as an operation and the surface as the grammar."
+    # The three labels are drawn on the figure, in this order.
+    terms:
+      - label: "Representation"
+        text: "Each dot is a representation: a compressed state of the problem."
+      - label: "Operation"
+        text: "Each arrow is an operation, which transforms one representation into the next."
+      - label: "Grammar"
+        text: "The surface itself is the grammar: the rules and priors that make some operations easy and others hard."
+  # Label on the arrow that runs from the last panel back to the second.
   loop: "Update the model"
   # art: which drawing to show (layouts/partials/lhr/strategy-<art>.html); alt describes it.
   # key: legend entries under the drawing (marks: node, fibre, exc, inh, site, electrode).
@@ -50,11 +82,18 @@ approach:
       key:
         - { mark: "site", label: "Region" }
         - { mark: "electrode", label: "Depth electrode" }
+  reading:
+    title: "Further reading"
+    items:
+      - text: "Momennejad, I. (2026). Algorithmic grammar of flexible cognition: A walk through latent operations. *PsyArXiv* (preprint)."
+        doi: "10.31234/osf.io/cjv3g_v1"
+      - text: "Kazanina, N., & Poeppel, D. (2023). The neural ingredients for a language of thought are available. *Trends in Cognitive Sciences*, 27(11), 996–1007."
+        doi: "10.1016/j.tics.2023.07.012"
 
 origins:
   eyebrow: "An ancient question"
-  title: "People have tried to write down the rules of reasoning for more than two thousand years."
-  text: "Long before anyone could record from a brain, thinkers in Greece, India and China each set out to describe what makes an inference sound. We are asking how the brain draws one."
+  title: "For two thousand years, people have tried to write down the rules of reasoning."
+  text: "Long before anyone could record from a brain, thinkers in Greece, India and China asked what makes an inference sound. We ask how the brain draws one."
   items:
     - region: "Greece"
       date: "4th century BC"
@@ -62,7 +101,6 @@ origins:
       author: "Aristotle"
       image: "images/origins/aristotle-organon.png"
       alt: "Illustrated portrait of Aristotle: a grey-haired, bearded man in a blue cloak fastened with a bronze brooch."
-      text: "Aristotle's six works on logic. The *Prior Analytics* sets out the syllogism, the earliest formal study of logic that survives."
       example: "If A is predicated of all B, and B of all C, A must be predicated of all C."
       source: "*Prior Analytics* I.4, trans. A. J. Jenkinson"
     - region: "India"
@@ -71,7 +109,6 @@ origins:
       author: "Attributed to Akṣapāda Gautama"
       image: "images/origins/akshapada-gautama-nyaya-sutras.png"
       alt: "Illustrated portrait of an elderly sage with long white hair in a topknot, a long white beard, prayer beads and an ochre robe."
-      text: "The founding text of the Nyāya school counts inference (*anumāna*) among the means of valid knowledge and sets out a five-part argument, from proposition to conclusion."
       example: "There is fire on the hill, because there is smoke. Wherever there is smoke there is fire, as in a kitchen. The hill has smoke. So there is fire on the hill."
       source: "A classic example of the five-part argument"
     - region: "China"
@@ -80,31 +117,8 @@ origins:
       author: "The later Mohists"
       image: "images/origins/later-mohists-canons.png"
       alt: "Illustrated portrait of a scholar with dark hair tied up under a cloth cap, a short beard and a grey-blue robe."
-      text: "Anonymous followers of Mozi analysed disputation (*biàn*): when a name fits a thing, and when an inference carries over from one statement to a parallel one."
       example: "A white horse is a horse; riding a white horse is riding a horse."
       source: "*Mozi*, Lesser Selection (*Xiǎoqǔ*)"
-
-chess:
-  eyebrow: "Strategic planning"
-  statement: "If you've ever wondered how the mind thinks its way through a game of chess, so do we!"
-  text: "At the 1960 Chess Olympiad in Leipzig, world champion Mikhail Tal reaches for his knight while 17-year-old Bobby Fischer studies the board. Every move is a small act of logical inference and strategic planning, the kind of reasoning we study in the brain."
-  photo:
-    src: "images/bundesarchiv-bild-183-76052-0335-tal-fischer-1960.jpg"
-    alt: "Black-and-white photograph of a tournament chess game. Bobby Fischer, hand pressed to his forehead, watches Mikhail Tal move a piece. Name placards for the USA and the Soviet Union and a chess clock sit on the table, and a crowd of spectators stands behind them."
-    caption: "Mikhail Tal vs. Bobby Fischer, Chess Olympiad, Leipzig, 1960"
-    credit: "Bundesarchiv, Bild 183-76052-0335 / Kohls, Ulrich"
-    source: "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-76052-0335,_Schacholympiade,_Tal_(UdSSR)_gegen_Fischer_(USA).jpg"
-    license: "CC BY-SA 3.0 DE"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
-  board:
-    # Position after 7...Ne7, the move Tal is playing in the photograph.
-    fen: "rnbqk2r/pp2nppp/4p3/b2pP3/1P1p2Q1/P1N5/2P2PPP/R1B1KBNR w KQkq - 1 8"
-    from: "g8"
-    to: "e7"
-    label: "Chess diagram: the position after 7...Ne7 in Fischer vs. Tal, Leipzig Olympiad 1960. Black's knight has just moved from g8 to e7."
-    title: "The position on the board"
-    game: "Fischer – Tal, Leipzig Olympiad 1960 · drawn"
-    moves: "1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Ba5 6.b4 cxd4 7.Qg4 Ne7"
 
 apollo:
   eyebrow: "Apollo 11 · 1969"
@@ -165,43 +179,4 @@ apollo:
         text: "Sine as a polynomial in four multiplications: sin(90°·x) ≈ 1.5706x − 0.6432x³ + 0.0727x⁵, within about 0.0001. The constants are stored at half size to fit the 15-bit word, and `DDOUBL` doubles the answer back."
       - label: "ARG90"
         text: "At exactly ±90° the answer, ±1, is too big for the word, so the routine returns the largest value a word can hold instead."
-
-landscape:
-  eyebrow: "How we think about it"
-  title: "In the brain, reasoning is a trajectory across a neural subspace."
-  text: "So how does the brain do it? We can think of it geometrically. Each well in this landscape is a step in the reasoning process, and the path moves from one step to the next."
-  figure:
-    image: "images/landscape/surface.png"
-    alt: "Illustration: a curved surface with four wells, the third much deeper than the others. A dashed path of arrows runs from a dot in the first well through the second and third wells to a dot in the fourth. Labels mark a dot as a representation, an arrow as an operation and the surface as the grammar."
-  # The first three labels are drawn on the figure, in this order.
-  terms:
-    - label: "Representation"
-      text: "Each dot is a representation: a compressed state of the problem."
-    - label: "Operation"
-      text: "Each arrow is an operation, which transforms one representation into the next."
-    - label: "Grammar"
-      text: "The surface itself is the grammar: the rules and priors that make some operations easy and others hard."
-  reading:
-    title: "Further reading"
-    items:
-      - text: "Momennejad, I. (2026). Algorithmic grammar of flexible cognition: A walk through latent operations. *PsyArXiv* (preprint)."
-        doi: "10.31234/osf.io/cjv3g_v1"
-      - text: "Kazanina, N., & Poeppel, D. (2023). The neural ingredients for a language of thought are available. *Trends in Cognitive Sciences*, 27(11), 996–1007."
-        doi: "10.1016/j.tics.2023.07.012"
-
-methods:
-  eyebrow: "Methods"
-  items:
-    - "Human intracranial EEG"
-    - "Eye tracking"
-    - "Neural circuit models"
-    - "Behavioral models"
-    - "Structural connectivity"
-
-join:
-  title: "We are actively seeking collaborators and new team members."
-  text: "If you are interested in working together, please get in touch!"
-  action:
-    label: "How to get in touch"
-    url: "join/"
 ---

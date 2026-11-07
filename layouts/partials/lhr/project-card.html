@@ -16,10 +16,5 @@
     <h2 class="project__title" id="project-{{ $p.File.ContentBaseName }}">{{ $p.Title }}</h2>
     {{- with $p.Params.question }}<p class="project__question">{{ . | markdownify }}</p>{{ end }}
     {{- with $p.Params.summary }}<p class="project__summary">{{ . | markdownify }}</p>{{ end }}
-    {{- with $p.Params.methods }}
-    <ul class="project__methods" aria-label="Methods">
-      {{- range . }}<li>{{ . }}</li>{{ end }}
-    </ul>
-    {{- end }}
   </div>
 </article>

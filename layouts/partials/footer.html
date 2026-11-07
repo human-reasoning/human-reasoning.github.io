@@ -51,6 +51,7 @@
   {{- /* Credit for the page header's motif, if any (see layouts/partials/lhr/page-hero.html) */}}
   {{- $credits := dict
       "rembrandt" `Header image: Rembrandt, <cite>Aristotle with a Bust of Homer</cite>, 1653, <a href="https://www.metmuseum.org/art/collection/search/437394" rel="noopener">The Metropolitan Museum of Art</a> (public domain)`
+      "peirce" `Header image: Charles Sanders Peirce, NOAA Photo Library, via <a href="https://commons.wikimedia.org/wiki/File:Charles_Sanders_Peirce_theb3558.jpg" rel="noopener">Wikimedia Commons</a> (public domain)`
       "ilipa" `Header drawing: the Battle of Ilipa, 206 BC, after the map in B. H. Liddell Hart, <a href="https://www.gutenberg.org/ebooks/77699" rel="noopener"><cite>A Greater than Napoleon: Scipio Africanus</cite></a> (1926)` }}
   {{- with .Params.heroArt }}{{ with index $credits . }}
   <p class="wrap site-footer__credit">{{ . | safeHTML }}</p>

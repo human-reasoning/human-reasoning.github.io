@@ -26,6 +26,18 @@ distributed under their own licenses.
   faded and feathered behind the title with CSS; Hugo publishes resized WebP copies only.
 - The credit is a small line at the foot of those pages (`layouts/partials/footer.html`).
 
+## Portrait photograph (`assets/images/peirce/`)
+
+- Charles Sanders Peirce, portrait photograph (undated). NOAA Photo Library, image `theb3558`, via
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Charles_Sanders_Peirce_theb3558.jpg).
+- Public domain: tagged PD-USGov-NOAA (a work of the U.S. federal government; Peirce worked for the
+  U.S. Coast and Geodetic Survey). The photograph is also far older than any copyright term.
+- A colourised, retouched version circulates online; it is not used here, because the colourist and
+  their terms are unknown.
+- `fade.jpg`: a crop of the head from inside the oval vignette, toned to the same warm monochrome as the
+  Rembrandt. On pages with `heroArt: peirce` it is faded and feathered behind the title with CSS.
+- The credit is a small line at the foot of those pages (`layouts/partials/footer.html`).
+
 ## Battle of Ilipa drawing (`layouts/partials/lhr/ilipa.html`)
 
 - A new line drawing of the central manoeuvre only (units, marches and wheels; no terrain, camps or

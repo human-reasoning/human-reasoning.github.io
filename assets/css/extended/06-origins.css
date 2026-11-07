@@ -26,13 +26,14 @@
     background: var(--line-2);
 }
 
-/* Each tradition spans five shared rows (portrait, title, text, specimen, source) via subgrid,
-   so titles, paragraphs and specimen boxes line up across the three columns. */
+/* Each tradition spans four shared rows (portrait, title, specimen, source) via subgrid,
+   so titles and specimen boxes line up across the three columns. (An optional paragraph,
+   .origin__text, would need a fifth row: span 5.) */
 .origin {
     --ring: var(--mark-gray);
     position: relative;
     display: grid;
-    grid-row: span 5;
+    grid-row: span 4;
     grid-template-rows: subgrid;
     row-gap: 0;
     align-content: start;
