@@ -1,0 +1,25 @@
+{{- /* One project card. Context: dict "page" (a project page) and "index" (its number). */ -}}
+{{- $p := .page }}
+{{- $fig := printf "lhr/project-figure-%s.html" ($p.Params.figure | default "") }}
+<article class="project" aria-labelledby="project-{{ $p.File.ContentBaseName }}">
+  {{- if and $p.Params.figure (templates.Exists (printf "partials/%s" $fig)) }}
+  <div class="project__figure">{{ partial $fig ($p.Params.figureAlt | default "") }}</div>
+  {{- else if $p.Params.figure }}
+  {{- errorf "Project %q: figure partial not found: layouts/partials/%s" $p.Title $fig }}
+  {{- end }}
+  <div class="project__body">
+    <p class="project__kind">
+      <span class="project__index">{{ printf "%02d" .index }}</span>
+      {{- with $p.Params.reasoning }}<span>{{ . }}</span>{{ end }}
+      {{- with $p.Params.status }}<span class="project__status">{{ . }}</span>{{ end }}
+    </p>
+    <h2 class="project__title" id="project-{{ $p.File.ContentBaseName }}">{{ $p.Title }}</h2>
+    {{- with $p.Params.question }}<p class="project__question">{{ . | markdownify }}</p>{{ end }}
+    {{- with $p.Params.summary }}<p class="project__summary">{{ . | markdownify }}</p>{{ end }}
+    {{- with $p.Params.methods }}
+    <ul class="project__methods" aria-label="Methods">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+  </div>
+</article>

@@ -1,0 +1,22 @@
+{{- /* Schematic of a conditional-rule trial: a reminder of the rule (this shape, then this colour)
+     in a rounded box above two option cards, here the shape card and the colour card.
+     Context (.) is the aria-label. */ -}}
+<svg class="pfig" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ . }}" focusable="false">
+  <defs>
+    <marker id="pfig-rule-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="head" d="M0,1 L10,5 L0,9 Z"/>
+    </marker>
+  </defs>
+  <!-- the rule reminder -->
+  <rect class="frame" x="128" y="10" width="104" height="48" rx="12" style="fill: var(--paper-2)"/>
+  <rect class="frame" x="140" y="18" width="24" height="32" rx="3"/>
+  <path class="ink" d="M152,26 L159,39 L145,39 Z"/>
+  <path class="line" d="M170,34 H188" marker-end="url(#pfig-rule-head)"/>
+  <rect class="frame" x="196" y="18" width="24" height="32" rx="3"/>
+  <rect class="blue" x="200" y="22" width="16" height="24" rx="2"/>
+  <!-- the two option cards -->
+  <rect class="frame frame--choice" x="104" y="78" width="60" height="82" rx="6"/>
+  <path class="ink" d="M134,99 L151,131 L117,131 Z"/>
+  <rect class="frame frame--choice" x="196" y="78" width="60" height="82" rx="6"/>
+  <rect class="blue" x="206" y="88" width="40" height="62" rx="3"/>
+</svg>

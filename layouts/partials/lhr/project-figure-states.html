@@ -1,0 +1,29 @@
+{{- /* Schematic of the two-stage task: four circles in a diamond. A free choice of the top or bottom
+     circle leads to the left or right circle, usually (0.8) one way and occasionally (0.2) the other;
+     each side then pays off with its own probability. Context (.) is the aria-label. */ -}}
+<svg class="pfig" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ . }}" focusable="false">
+  <defs>
+    <marker id="pfig-states-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="head" d="M0,1 L10,5 L0,9 Z"/>
+    </marker>
+  </defs>
+  <!-- transitions: common (thick) and rare (thin, dashed) -->
+  <path class="line line--strong" d="M166,38 C140,46 122,58 113,70" marker-end="url(#pfig-states-head)"/>
+  <path class="line line--faint" d="M194,38 C220,46 238,58 247,70" marker-end="url(#pfig-states-head)"/>
+  <path class="line line--strong" d="M194,132 C220,124 238,112 247,100" marker-end="url(#pfig-states-head)"/>
+  <path class="line line--faint" d="M166,132 C140,124 122,112 113,100" marker-end="url(#pfig-states-head)"/>
+  <text class="label" x="124" y="44" text-anchor="middle">.8</text>
+  <text class="label" x="236" y="44" text-anchor="middle">.2</text>
+  <text class="label" x="236" y="134" text-anchor="middle">.8</text>
+  <text class="label" x="124" y="134" text-anchor="middle">.2</text>
+  <!-- first stage: choose top or bottom -->
+  <circle class="frame frame--choice" cx="180" cy="28" r="16"/>
+  <circle class="frame frame--choice" cx="180" cy="142" r="16"/>
+  <!-- second stage, and each side's chance of reward -->
+  <circle class="gray" cx="100" cy="85" r="16"/>
+  <circle class="gray" cx="260" cy="85" r="16"/>
+  <circle class="blue" cx="58" cy="85" r="6"/>
+  <text class="label" x="58" y="109" text-anchor="middle">.8</text>
+  <circle class="frame" cx="302" cy="85" r="6" style="stroke: var(--blue)"/>
+  <text class="label" x="302" y="109" text-anchor="middle">.2</text>
+</svg>

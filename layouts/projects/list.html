@@ -1,0 +1,25 @@
+{{- define "main" }}
+{{- /* Projects: a grid of project cards. Each project is a page in content/projects/ with
+     front matter `reasoning` (the kind of reasoning), `question`, `summary`, `figure` (a schematic in
+     layouts/partials/lhr/project-figure-<figure>.html), `methods` and optional `status`.
+     Projects are listed by `weight`. */ -}}
+
+{{- partial "lhr/page-hero.html" . }}
+
+<div class="wrap page-body">
+  {{- if .Content }}
+  <div class="post-content prose projects__intro">
+    {{ .Content }}
+  </div>
+  {{- end }}
+
+  {{- with .RegularPages.ByWeight }}
+  <ol class="projects" role="list">
+    {{- range $i, $p := . }}
+    <li>{{ partial "lhr/project-card.html" (dict "page" $p "index" (add $i 1)) }}</li>
+    {{- end }}
+  </ol>
+  {{- end }}
+</div>
+
+{{- end }}
