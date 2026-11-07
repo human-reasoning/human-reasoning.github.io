@@ -1,14 +1,12 @@
 /* ==========================================================================
    Home page: landscape section — reasoning as a trajectory across a neural
-   subspace. The surface is a rendered image (assets/images/landscape/); the
-   grid, path, dots and labels are a vector overlay (layouts/partials/lhr/landscape.html).
+   subspace, on the night ground. The surface is a rendered image
+   (assets/images/landscape/); the grid, path, dots and labels are a vector
+   overlay (layouts/partials/lhr/landscape.html).
    ========================================================================== */
 
-.band--landscape { background: var(--paper); }
-.band--landscape + .band--closing { border-top: 1px solid var(--line); }
-
 .landscape__head { max-width: 52rem; }
-.landscape__lede { margin: 1.25rem 0 0; max-width: 52ch; font-size: var(--step-1); line-height: 1.6; color: var(--ink-2); }
+.landscape__lede { margin: 1.25rem 0 0; max-width: 52ch; font-size: var(--step-1); line-height: 1.6; color: var(--on-night-2); }
 
 /* Figure ------------------------------------------------------------------ */
 .landscape { margin: 0 0 clamp(2.5rem, 5vw, 4rem); }
@@ -26,12 +24,12 @@
 }
 .landscape__overlay { overflow: visible; }
 
-.landscape__grid { fill: none; stroke: var(--ink); stroke-opacity: 0.17; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-.landscape__halo { fill: none; stroke: var(--paper); stroke-width: 7; stroke-dasharray: 6 9; stroke-linecap: round; stroke-linejoin: round; }
-.landscape__dash { fill: none; stroke: var(--blue); stroke-width: 3.8; stroke-dasharray: 6 9; stroke-linecap: round; stroke-linejoin: round; }
-.landscape__head { fill: var(--blue); stroke: var(--paper); stroke-width: 3.2; stroke-linejoin: round; paint-order: stroke; }
-.landscape__state { fill: var(--blue); stroke: #fff; stroke-width: 1.6; }
-.landscape__leader { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.landscape__grid { fill: none; stroke: var(--on-night); stroke-opacity: 0.2; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.landscape__halo { fill: none; stroke: #121a2b; stroke-width: 7; stroke-dasharray: 6 9; stroke-linecap: round; stroke-linejoin: round; }
+.landscape__dash { fill: none; stroke: var(--night-blue); stroke-width: 3.8; stroke-dasharray: 6 9; stroke-linecap: round; stroke-linejoin: round; }
+.landscape__head { fill: var(--night-blue); stroke: #121a2b; stroke-width: 3.2; stroke-linejoin: round; paint-order: stroke; }
+.landscape__state { fill: var(--night-blue); stroke: var(--on-night); stroke-width: 1.6; }
+.landscape__leader { stroke: var(--on-night-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
 .landscape__label {
     position: absolute;
@@ -41,38 +39,18 @@
     font-weight: 500;
     line-height: 1.2;
     white-space: nowrap;
-    color: var(--ink);
+    color: var(--on-night);
     pointer-events: none;
 }
 
-/* Step numbers beside the four states, matching the list below */
-.landscape__step {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--blue-ink);
-    text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper);
-    pointer-events: none;
-}
-
-.landscape__caption {
-    margin-top: 0.75rem;
-    font-size: 0.82rem;
-    color: var(--ink-3);
-}
-
-/* Terms and steps --------------------------------------------------------- */
-.landscape__body {
+/* The three terms, one per column, in the order of the labels ------------- */
+.landscape__terms {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    margin: 0;
 }
-
-.landscape__terms { margin: 0; display: grid; gap: 1.5rem; }
+.landscape__term { padding-top: 1.1rem; border-top: 1px solid var(--night-line); }
 .landscape__term dt {
     display: flex;
     align-items: center;
@@ -81,85 +59,39 @@
     font-size: var(--step-2);
     font-weight: 500;
     line-height: 1.15;
-    color: var(--ink);
+    color: var(--on-night);
 }
-.landscape__term dd { margin: 0.4rem 0 0; padding-left: calc(28px + 0.65rem); max-width: 46ch; line-height: 1.65; color: var(--ink-2); }
+.landscape__term dd { margin: 0.55rem 0 0; max-width: 36ch; line-height: 1.65; color: var(--on-night-2); }
 .landscape__term dd p { margin: 0; }
 .landscape-key { width: 28px; height: 16px; flex: none; overflow: visible; }
 .landscape-key .landscape__state { stroke-width: 1.2; }
 .landscape-key .landscape__dash { stroke-width: 2.2; stroke-dasharray: 3.5 3; }
 .landscape-key .landscape__head { stroke-width: 0; }
-.landscape-key .landscape__patch { fill: #d9dce2; }
-.landscape-key .landscape__grid { stroke-opacity: 0.35; }
+.landscape-key .landscape__patch { fill: #3a4560; }
+.landscape-key .landscape__grid { stroke-opacity: 0.45; }
 
-.landscape__steps {
-    padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+/* Further reading ----------------------------------------------------------- */
+.landscape__reading {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    max-width: 52rem;
 }
-.landscape__steps-title {
-    margin: 0 0 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-}
-.landscape__steps ol { margin: 0; padding: 0; list-style: none; }
-.landscape__steps li {
-    display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    padding: 0.8rem 0;
-    border-top: 1px solid var(--line);
-    line-height: 1.5;
-    color: var(--ink);
-}
-.landscape__steps li:first-child { border-top: 0; padding-top: 0; }
-.landscape__steps li:last-child { padding-bottom: 0; }
-.landscape__steps li p { margin: 0; }
-.landscape__step-index { font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.9; color: var(--blue); }
-
-/* Thesis and reading ------------------------------------------------------ */
-.landscape__close {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: end;
-    margin-top: clamp(3rem, 6vw, 5rem);
-    padding-top: clamp(2rem, 4vw, 3rem);
-    border-top: 1px solid var(--line);
-}
-.landscape__thesis {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: var(--step-3);
-    font-weight: 440;
-    line-height: 1.12;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    text-wrap: balance;
-}
-.landscape__thesis p { margin: 0; }
 .landscape__reading-title {
     margin: 0 0 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.74rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ink-3);
+    color: var(--night-gray);
 }
-.landscape__reading ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
-.landscape__reading li { font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); }
+.landscape__reading ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.landscape__reading li { font-size: 0.86rem; line-height: 1.55; color: var(--on-night-2); }
 .landscape__reading li p { display: inline; margin: 0; }
-.landscape__reading a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.landscape__reading a:hover { text-decoration-color: currentColor; }
+.landscape__reading a { color: var(--on-night); text-decoration: underline; text-decoration-color: var(--night-line); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.landscape__reading a:hover { color: #fff; text-decoration-color: currentColor; }
 
 /* Responsive -------------------------------------------------------------- */
 @media (max-width: 880px) {
-    .landscape__body,
-    .landscape__close { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .landscape__terms { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 }
 
 @media (max-width: 640px) {
@@ -167,5 +99,4 @@
     .landscape__stage { margin-top: 1.25rem; }
     .landscape__label { font-size: 0.78rem; }
     .landscape__overlay .landscape__state { r: 11px; }   /* slightly larger dots when the figure is small */
-    .landscape__term dd { padding-left: 0; }
 }

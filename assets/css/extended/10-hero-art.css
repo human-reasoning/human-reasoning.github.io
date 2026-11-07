@@ -11,11 +11,15 @@
     z-index: 0;
     pointer-events: none;
 }
+.page-hero__motif {
+    --wrap-left: max(var(--gutter), (100% - var(--wrap)) / 2);
+    --circles: clamp(180px, 24vw, 330px);     /* width of the circle outlines (04-pages.css) */
+}
 .page-hero__motif > img,
 .page-hero__motif > svg {
     position: absolute;
     top: 50%;
-    left: calc(max(var(--gutter), (100% - var(--wrap)) / 2) + clamp(110px, 19vw, 300px));
+    left: calc(var(--wrap-left) + var(--offset, 0px));
     max-width: none;
     transform: translateY(-50%);
     /* fully transparent well inside the edges, so nothing reads as a cut */
@@ -23,27 +27,30 @@
     mask-image: radial-gradient(closest-side, #000 22%, transparent 80%);
 }
 
-/* Rembrandt: a warm monochrome crop, multiplied into the paper */
+/* Rembrandt: a warm monochrome crop, multiplied into the paper; its face starts
+   just where the page title ends */
 .page-hero__motif--rembrandt > img {
+    --offset: clamp(20px, 4vw, 70px);
     height: 125%;
     width: auto;
     opacity: 0.28;
     mix-blend-mode: multiply;
 }
 
-/* Ilipa: thin line art; the manoeuvre's paths in the site blue */
+/* Ilipa: thin line art, softened like an old print, from the title toward the
+   circle outlines; as wide as that gap allows */
 .page-hero__motif--ilipa > svg {
-    /* as wide as the gap between the title's start and the circle outlines allows */
-    width: min(660px, calc(100% - 2 * max(var(--gutter), (100% - var(--wrap)) / 2)
-                            - clamp(180px, 24vw, 330px) - clamp(110px, 19vw, 300px) - 12px));
+    --offset: clamp(0px, 4vw, 70px);
+    width: min(640px, calc(100% - 2 * var(--wrap-left) - var(--circles) - var(--offset) - 12px));
     height: auto;
     /* sit low, so Scipio's line falls below the lede rather than behind it */
     top: auto;
     bottom: 0.4rem;
     transform: none;
-    opacity: 0.36;
-    -webkit-mask-image: radial-gradient(60% 80% at 50% 50%, #000 62%, transparent 100%);
-    mask-image: radial-gradient(60% 80% at 50% 50%, #000 62%, transparent 100%);
+    opacity: 0.3;
+    filter: blur(0.9px);
+    -webkit-mask-image: radial-gradient(62% 85% at 50% 50%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(62% 85% at 50% 50%, #000 55%, transparent 100%);
 }
 .ilipa { display: block; overflow: visible; }
 .ilipa * { vector-effect: non-scaling-stroke; }

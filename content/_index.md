@@ -27,7 +27,7 @@ approach:
   # Label on the arrow that runs from the last step back to the second.
   loop: "Update the model"
   # art: which drawing to show (layouts/partials/lhr/strategy-<art>.html); alt describes it.
-  # key: legend entries under the drawing (marks: node, fibre, exc, inh, rec, sim).
+  # key: legend entries under the drawing (marks: node, fibre, exc, inh, site, electrode).
   items:
     - title: "Map"
       text: "We use human neuroimaging to construct structural connectivity maps of the brain circuits that support reasoning."
@@ -46,10 +46,10 @@ approach:
     - title: "Test"
       text: "We iteratively test and update these models against empirical human behavioral and neural data collected during reasoning tasks."
       art: "test"
-      alt: "Diagram: the four regions placed on a side view of the brain, two of them reached by depth electrodes, above a recorded trace and the model's simulated trace."
+      alt: "Diagram: the four regions placed on a side view of the left hemisphere of the brain, two of them reached by depth electrodes."
       key:
-        - { mark: "rec", label: "Recorded" }
-        - { mark: "sim", label: "Simulated" }
+        - { mark: "site", label: "Region" }
+        - { mark: "electrode", label: "Depth electrode" }
 
 origins:
   eyebrow: "An ancient question"
@@ -81,8 +81,6 @@ origins:
       image: "images/origins/later-mohists-canons.png"
       alt: "Illustrated portrait of a scholar with dark hair tied up under a cloth cap, a short beard and a grey-blue robe."
       text: "Anonymous followers of Mozi analysed disputation (*biàn*): when a name fits a thing, and when an inference carries over from one statement to a parallel one."
-      original: "白馬，馬也；乘白馬，乘馬也。"
-      originalLang: "zh-Hant"
       example: "A white horse is a horse; riding a white horse is riding a horse."
       source: "*Mozi*, Lesser Selection (*Xiǎoqǔ*)"
 
@@ -175,7 +173,6 @@ landscape:
   figure:
     image: "images/landscape/surface.png"
     alt: "Illustration: a curved surface with four wells, the third much deeper than the others. A dashed path of arrows runs from a dot in the first well through the second and third wells to a dot in the fourth. Labels mark a dot as a representation, an arrow as an operation and the surface as the grammar."
-    caption: "An illustrative landscape, not measured data."
   # The first three labels are drawn on the figure, in this order.
   terms:
     - label: "Representation"
@@ -184,14 +181,6 @@ landscape:
       text: "Each arrow is an operation, which transforms one representation into the next."
     - label: "Grammar"
       text: "The surface itself is the grammar: the rules and priors that make some operations easy and others hard."
-  steps:
-    title: "One path through the wells"
-    items:
-      - "Start with raw information"
-      - "Prune it to what's relevant"
-      - "Pull in a schema from memory and operate on it"
-      - "Search and evaluate, then settle on an answer"
-  thesis: "Reasoning, then, is the trajectory of representations and operations across its grammar."
   reading:
     title: "Further reading"
     items:
@@ -205,9 +194,9 @@ methods:
   items:
     - "Human intracranial EEG"
     - "Eye tracking"
-    - "Computational neural models"
+    - "Neural circuit models"
+    - "Behavioral models"
     - "Structural connectivity"
-    - "Cognitive tasks"
 
 join:
   title: "We are actively seeking collaborators and new team members."

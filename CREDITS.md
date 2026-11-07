@@ -45,6 +45,12 @@ distributed under their own licenses.
   likenesses. Hugo publishes resized WebP copies only.
 - Creator and license: to be confirmed before the site is published.
 
+## Brain outline in the "Test" panel (`layouts/partials/lhr/strategy-test.html`)
+
+- The outline and sulcal shapes are a simplified drawing derived from the fsaverage5 left pial
+  surface and sulcal-depth map from [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/), as bundled
+  with [nilearn](https://nilearn.github.io/) (lateral projection; deepest sulci shaded).
+
 ## Apollo 11 source excerpt
 
 - The sine/cosine subroutine on the home page (`content/_index.md` → `apollo.listing`) is from

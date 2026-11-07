@@ -107,8 +107,8 @@
     color: var(--ink-3);
 }
 
-/* The chess band follows; give it the alternate ground so the bands keep alternating */
-.band--chess { background: var(--paper-2); border-block: 1px solid var(--line); }
+/* Chess sits between two night bands; the warmer paper ground sets it apart from the other light bands */
+.band--chess { background: var(--paper-2); }
 
 @media (max-width: 1080px) {
     .origins { --portrait: 150px; }
