@@ -34,8 +34,8 @@ distributed under their own licenses.
   U.S. Coast and Geodetic Survey). The photograph is also far older than any copyright term.
 - A colourised, retouched version circulates online; it is not used here, because the colourist and
   their terms are unknown.
-- `fade.jpg`: a crop of the head from inside the oval vignette, toned to the same warm monochrome as the
-  Rembrandt. On pages with `heroArt: peirce` it is faded and feathered behind the title with CSS.
+- `fade.jpg`: the oval vignette down to the shoulders, toned to the same warm monochrome as the
+  Rembrandt. On pages with `heroArt: peirce` it is faded along a matching oval behind the title with CSS.
 - The credit is a small line at the foot of those pages (`layouts/partials/footer.html`).
 
 ## Battle of Ilipa drawing (`layouts/partials/lhr/ilipa.html`)

@@ -3,7 +3,7 @@
    Portraits sit like contacts on one lead, ringed in the logo's colours.
    ========================================================================== */
 
-.origins__lede { margin: 1.25rem 0 0; max-width: 46ch; font-size: var(--step-1); line-height: 1.6; color: var(--ink-2); }
+.origins__lede { margin: 0; max-width: 46ch; font-size: var(--step-1); line-height: 1.6; color: var(--ink-2); }
 
 .origins {
     --portrait: 184px;
@@ -58,7 +58,7 @@
     mix-blend-mode: multiply;       /* the drawing's cream paper takes on the site's paper */
 }
 
-.origin__head { margin-top: 1.75rem; }
+.origin__head { margin-top: 1.15rem; }
 .origin__meta {
     margin: 0;
     font-family: var(--font-mono);
@@ -67,7 +67,7 @@
     text-transform: uppercase;
     color: var(--ink-3);
 }
-.origin__work { margin: 0.45rem 0 0.2rem; font-size: var(--step-2); font-weight: 520; line-height: 1.1; }
+.origin__work { margin: 0.3rem 0 0.1rem; font-size: var(--step-2); font-weight: 520; line-height: 1.1; }
 .origin__author { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
 .origin__text { margin: 1rem 0 0; max-width: 38ch; line-height: 1.65; color: var(--ink-2); }
 
@@ -78,19 +78,19 @@
     grid-template-rows: subgrid;    /* specimen boxes share one height; sources share the next row */
     row-gap: 0;
     margin: 0;
-    padding-top: 1.5rem;
+    padding-top: 0.9rem;
 }
 .origin__example blockquote {
     margin: 0;
     align-self: stretch;
-    padding: 1rem 1.1rem;
+    padding: 0.75rem 1rem;
     border: 1px solid var(--line);
     border-left: 2px solid var(--ring);
     border-radius: 0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0;
     background: var(--surface);
     font-family: var(--font-serif);
-    font-size: 1.02rem;
-    line-height: 1.5;
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--ink);
 }
 .origin__example blockquote p { margin: 0; }
@@ -102,7 +102,7 @@
     word-break: keep-all;           /* wrap Chinese at its punctuation, not mid-phrase */
 }
 .origin__example figcaption {
-    margin-top: 0.6rem;
+    margin-top: 0.45rem;
     font-size: 0.8rem;
     line-height: 1.5;
     color: var(--ink-3);
@@ -131,5 +131,5 @@
     .origin__work { font-size: var(--step-1); }
     .origin__text, .origin__example { grid-column: 1 / -1; }
     .origin__text { max-width: none; }
-    .origin__example { grid-row: auto; display: block; padding-top: 1rem; }
+    .origin__example { grid-row: auto; display: block; padding-top: 0.75rem; }
 }

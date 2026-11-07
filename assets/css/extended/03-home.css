@@ -94,11 +94,22 @@
 
 .section-head { max-width: 46rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
 .section-head h2 { margin: 0; font-size: var(--step-3); line-height: 1.1; }
+/* Title beside its paragraph, to save height */
+.section-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1rem clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
+    max-width: none;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+.section-head--split h2 p { margin: 0; }
 
 /* Responsive -------------------------------------------------------------- */
 @media (max-width: 960px) {
     .hero__grid { grid-template-columns: 1fr; }
     .hero__art { order: -1; max-width: 360px; justify-self: start; margin-left: -0.5rem; }
+    .section-head--split { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 720px) {

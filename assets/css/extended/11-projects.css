@@ -71,6 +71,7 @@
 }
 .project__summary { margin: 0; font-size: 0.97rem; line-height: 1.65; color: var(--ink-2); }
 .project__question p, .project__summary p { margin: 0; }
+.project__summary strong { font-weight: 600; color: var(--ink); }   /* the kind of reasoning, run in */
 
 /* Task schematics: thin ink line, the logo's red and blue as the only colours */
 .pfig { overflow: visible; }

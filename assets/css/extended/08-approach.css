@@ -1,43 +1,55 @@
 /* ==========================================================================
-   Home page: the science figure, on the night ground (layouts/index.html, `science`).
-   Set like a journal figure in one card: panel a is the landscape (09-landscape.css),
-   panels b-d are Map, Model and Test (layouts/partials/lhr/strategy-*.html), and a
-   legend underneath explains each panel. Arrows run from panel to panel, and the
-   loop runs from Test back to Model.
+   Home page: the science card, on the night ground (layouts/index.html, `science`).
+   Two parts set back to back in one long card: the landscape (09-landscape.css) with
+   its three terms, then Map, Model and Test (layouts/partials/lhr/strategy-*.html).
+   Each part opens with its title beside its paragraph. Arrows run from panel to
+   panel, and the loop runs from Test back to Model.
    ========================================================================== */
-
-.science__head { max-width: 52rem; }
-.science__lede { margin: 1.25rem 0 0; max-width: 56ch; font-size: var(--step-1); line-height: 1.6; color: var(--on-night-2); }
 
 /* The card ------------------------------------------------------------------ */
 .plate {
-    --flow-gap: clamp(2.25rem, 4vw, 3.75rem);   /* between panels b-d, and between legend columns */
-    margin: 0;
-    padding: clamp(1.25rem, 3vw, 2.5rem);
+    --flow-gap: clamp(2.25rem, 4vw, 3.75rem);   /* between the panels, and between the term columns */
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
     border: 1px solid var(--night-line);
     border-radius: var(--radius-lg);
-    background: linear-gradient(180deg, rgba(111, 140, 255, 0.05), rgba(111, 140, 255, 0) 45%), #0f1626;
+    background: linear-gradient(180deg, rgba(111, 140, 255, 0.05), rgba(111, 140, 255, 0) 30%), #0f1626;
     box-shadow: 0 40px 80px -60px rgba(0, 0, 0, 0.9);
 }
-
-/* Panel letters, as in a journal figure: bold lowercase, with a short title on b-d */
-.plate__tag {
-    position: absolute;
-    top: 0.7rem;
-    left: 0.85rem;
-    z-index: 1;
-    font-size: 0.9rem;
-    line-height: 1.2;
-    color: var(--on-night-2);
-    pointer-events: none;
+.plate__part + .plate__part {
+    margin-top: clamp(2.25rem, 4vw, 3.25rem);
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
+    border-top: 1px solid var(--night-line);
 }
-.plate__tag b, .plate__entry-head b, .plate__caption b { font-weight: 700; color: var(--on-night); }
-.plate__tag b { margin-right: 0.3rem; font-size: 1.05rem; }
 
-.plate__panel--a { position: relative; padding-top: 1.6rem; }   /* room for the labels above the surface */
-.plate__panel--a .plate__tag { top: 0; left: 0; }
+/* Header row: eyebrow and title on the left, the paragraph beside them */
+.plate__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1rem clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
+}
+.plate__head--solo { grid-template-columns: minmax(0, 1fr); }   /* no paragraph: the title takes the row */
+.plate__head h2 { margin: 0; font-size: var(--step-3); line-height: 1.1; color: var(--on-night); }
+.plate__head h2 p { margin: 0; }
+.plate__lede { margin: 0; max-width: 54ch; font-size: 1.05rem; line-height: 1.6; color: var(--on-night-2); }
 
-/* Panels b-d ---------------------------------------------------------------- */
+/* Part one: the landscape and its terms */
+.plate__stage { padding-top: clamp(1.75rem, 3vw, 2.25rem); }   /* room for the labels above the surface */
+.plate__terms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem var(--flow-gap);
+    list-style: none;
+    margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
+    padding: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--on-night-2);
+}
+.plate__terms li { display: flex; gap: 0.65rem; align-items: flex-start; }
+.plate__terms .landscape-key { margin-top: 0.3rem; }
+
+/* Part two: Map, Model, Test ------------------------------------------------- */
 .pillars {
     --panel-ratio: 0.7222;          /* 260 / 360, the panels' viewBox */
     --flow: var(--on-night-2);
@@ -49,10 +61,10 @@
     column-gap: var(--flow-gap);
     row-gap: 0;
     list-style: none;
-    margin: 0;
+    margin: 2.25rem 0 0;
     padding: 0;
 }
-.pillars--loop { margin-top: 5rem; }   /* room for the return arc above the panels */
+.pillars--loop { margin-top: 5.5rem; }   /* room for the return arc above the panels, clear of the title */
 
 .pillar {
     position: relative;
@@ -60,7 +72,19 @@
 }
 
 .pillar__panel { position: relative; margin: 0; }
-.pillar__panel > .plate__tag { top: auto; bottom: calc(100% + 0.55rem); left: 0.1rem; }   /* just above its panel */
+/* Step number and name, just above the panel, clear of the loop's legs at the centre */
+.pillar__title {
+    position: absolute;
+    bottom: calc(100% + 0.55rem);
+    left: 0.1rem;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--on-night);
+}
+.pillar__index { margin-right: 0.35rem; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; color: var(--night-gray); }
 .pillar__art {
     overflow: hidden;
     border: 1px solid var(--night-line);
@@ -80,58 +104,8 @@
     color: var(--on-night-2);
 }
 .pillar__key span { display: inline-flex; align-items: center; gap: 0.45rem; }
-
-/* The legend ---------------------------------------------------------------- */
-.plate__legend {
-    margin-top: clamp(2rem, 4vw, 2.75rem);
-    padding-top: clamp(1.5rem, 3vw, 2rem);
-    border-top: 1px solid var(--night-line);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--on-night-2);
-}
-.plate__legend p { margin: 0; }
-.plate__caption {
-    margin-bottom: 1.5rem !important;
-    font-family: var(--font-serif);
-    font-size: var(--step-1);
-    line-height: 1.35;
-    color: var(--on-night);
-}
-.plate__caption b { margin-right: 0.2rem; font-family: var(--font-sans); }
-.plate__caption b::after { content: " |"; font-weight: 400; color: var(--night-gray); }
-.plate__entry-head { margin-bottom: 0.45rem !important; font-weight: 600; color: var(--on-night); }
-.plate__entry-head b { margin-right: 0.3rem; }
-.plate__entry--a { margin-bottom: 1.75rem; }
-
-.plate__terms,
-.plate__entries {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem var(--flow-gap);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-.plate__terms li { display: flex; gap: 0.65rem; align-items: flex-start; }
-.plate__terms .landscape-key { margin-top: 0.3rem; }
-.plate__entries > li > p:last-child { max-width: 38ch; }
-
-/* Further reading, under the card ------------------------------------------- */
-.science__reading { margin-top: clamp(2rem, 4vw, 3rem); max-width: 52rem; }
-.science__reading-title {
-    margin: 0 0 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--night-gray);
-}
-.science__reading ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
-.science__reading li { font-size: 0.86rem; line-height: 1.55; color: var(--on-night-2); }
-.science__reading li p { display: inline; margin: 0; }
-.science__reading a { color: var(--on-night); text-decoration: underline; text-decoration-color: var(--night-line); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.science__reading a:hover { color: #fff; text-decoration-color: currentColor; }
+.pillar__text { margin: 0.9rem 0 0; max-width: 36ch; font-size: 0.95rem; line-height: 1.6; color: var(--on-night-2); }
+.pillar__text p { margin: 0; }
 
 /* The drawings, in light line on the dark panels ---------------------------- */
 .strategy-art { display: block; width: 100%; height: auto; }
@@ -225,20 +199,21 @@
 }
 .pillar__return-in { display: none; }
 
-/* Phones and tablets: panels b-d stacked, arrows run down, the loop runs up the right side;
-   the legend in one column */
+/* Phones and tablets: header rows and terms in one column; panels stacked, arrows run
+   down, the loop runs up the right side */
 @media (max-width: 880px) {
     .pillars {
         --flow-gap: 3.75rem;
         grid-template-columns: minmax(0, 1fr);
         row-gap: var(--flow-gap);
     }
-    .pillars--loop { margin-top: 2.5rem; }
+    .pillars--loop { margin-top: 3.25rem; }   /* room for the first step's name above its panel */
     .pillar { --panel-w: min(100cqw - 2.5rem, 27rem); }
     .pillar__panel { display: block; width: var(--panel-w); margin: 0; }
 
-    .plate__terms, .plate__entries { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-    .plate__entries > li > p:last-child { max-width: 52ch; }
+    .plate__head { grid-template-columns: minmax(0, 1fr); }
+    .plate__terms { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .pillar__text { max-width: var(--panel-w); }
 
     .pillar__next {
         top: calc(100% + 8px);

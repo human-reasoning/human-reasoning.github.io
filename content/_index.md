@@ -35,17 +35,13 @@ chess:
     game: "Fischer – Tal, Leipzig Olympiad 1960 · drawn"
     moves: "1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Ba5 6.b4 cxd4 7.Qg4 Ne7"
 
-# "How we think about it" and "How we work", drawn as one figure in the manner of a journal
-# figure: panel a is the landscape, panels b-d are the three linked efforts, and the legend
-# underneath explains each panel.
+# "How we think about it" and "How we work": two parts set back to back in one long card on the
+# night ground. Each part has its title and paragraph side by side, then its figure.
 science:
-  eyebrow: "How we think about it · How we work"
-  title: "In the brain, reasoning is a trajectory across a neural subspace."
-  text: "So how does the brain do it? We can think of it geometrically: each well in this landscape is a step in the reasoning process, and the path moves from one step to the next. To study it, we run three tightly linked efforts in parallel."
-  # Legend title, after "Fig. 1 |"
-  caption: "How we think about reasoning, and how we study it."
   landscape:
-    title: "Reasoning as a trajectory"
+    eyebrow: "How we think about it"
+    title: "In the brain, reasoning is a trajectory across a neural subspace."
+    text: "So how does the brain do it? We can think of it geometrically: each well in this landscape is a step in the reasoning process, and the path moves from one step to the next."
     image: "images/landscape/surface.png"
     alt: "Illustration: a curved surface with four wells, the third much deeper than the others. A dashed path of arrows runs from a dot in the first well through the second and third wells to a dot in the fourth. Labels mark a dot as a representation, an arrow as an operation and the surface as the grammar."
     # The three labels are drawn on the figure, in this order.
@@ -56,39 +52,35 @@ science:
         text: "Each arrow is an operation, which transforms one representation into the next."
       - label: "Grammar"
         text: "The surface itself is the grammar: the rules and priors that make some operations easy and others hard."
-  # Label on the arrow that runs from the last panel back to the second.
-  loop: "Update the model"
-  # art: which drawing to show (layouts/partials/lhr/strategy-<art>.html); alt describes it.
-  # key: legend entries under the drawing (marks: node, fibre, exc, inh, site, electrode).
-  items:
-    - title: "Map"
-      text: "We use human neuroimaging to construct structural connectivity maps of the brain circuits that support reasoning."
-      art: "map"
-      alt: "Diagram: four brain regions linked by bundles of white-matter fibers."
-      key:
-        - { mark: "node", label: "Region" }
-        - { mark: "fibre", label: "Connection" }
-    - title: "Model"
-      text: "We implement neural models on top of these structural circuits to simulate reasoning computations."
-      art: "model"
-      alt: "Diagram: the same four regions as a neural model. Excitatory connections end in arrows and inhibitory connections end in bars; one region also inhibits itself."
-      key:
-        - { mark: "exc", label: "Excitatory" }
-        - { mark: "inh", label: "Inhibitory" }
-    - title: "Test"
-      text: "We iteratively test and update these models against empirical human behavioral and neural data collected during reasoning tasks."
-      art: "test"
-      alt: "Diagram: the four regions placed on a side view of the left hemisphere of the brain, two of them reached by depth electrodes."
-      key:
-        - { mark: "site", label: "Region" }
-        - { mark: "electrode", label: "Depth electrode" }
-  reading:
-    title: "Further reading"
+  approach:
+    eyebrow: "How we work"
+    title: "Three tightly linked efforts, running in parallel"
+    # Label on the arrow that runs from the last panel back to the second.
+    loop: "Update the model"
+    # art: which drawing to show (layouts/partials/lhr/strategy-<art>.html); alt describes it.
+    # key: legend entries under the drawing (marks: node, fibre, exc, inh, site, electrode).
     items:
-      - text: "Momennejad, I. (2026). Algorithmic grammar of flexible cognition: A walk through latent operations. *PsyArXiv* (preprint)."
-        doi: "10.31234/osf.io/cjv3g_v1"
-      - text: "Kazanina, N., & Poeppel, D. (2023). The neural ingredients for a language of thought are available. *Trends in Cognitive Sciences*, 27(11), 996–1007."
-        doi: "10.1016/j.tics.2023.07.012"
+      - title: "Map"
+        text: "We use human neuroimaging to construct structural connectivity maps of the brain circuits that support reasoning."
+        art: "map"
+        alt: "Diagram: four brain regions linked by bundles of white-matter fibers."
+        key:
+          - { mark: "node", label: "Region" }
+          - { mark: "fibre", label: "Connection" }
+      - title: "Model"
+        text: "We implement neural models on top of these structural circuits to simulate reasoning computations."
+        art: "model"
+        alt: "Diagram: the same four regions as a neural model. Excitatory connections end in arrows and inhibitory connections end in bars; one region also inhibits itself."
+        key:
+          - { mark: "exc", label: "Excitatory" }
+          - { mark: "inh", label: "Inhibitory" }
+      - title: "Test"
+        text: "We iteratively test and update these models against empirical human behavioral and neural data collected during reasoning tasks."
+        art: "test"
+        alt: "Diagram: the four regions placed on a side view of the left hemisphere of the brain, two of them reached by depth electrodes."
+        key:
+          - { mark: "site", label: "Region" }
+          - { mark: "electrode", label: "Depth electrode" }
 
 origins:
   eyebrow: "An ancient question"

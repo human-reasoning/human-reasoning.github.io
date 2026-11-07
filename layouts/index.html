@@ -1,6 +1,6 @@
 {{- define "main" }}
 {{- $p := .Params }}
-{{- /* Sections, top to bottom: hero, chess, the science figure, the ancient question, Apollo 11. */}}
+{{- /* Sections, top to bottom: hero, chess, the science card, the ancient question, Apollo 11. */}}
 
 {{- with $p.hero }}
 <section class="hero" aria-labelledby="hero-title">
@@ -71,99 +71,85 @@
 </section>
 {{- end }}
 
-{{- /* How we think about it, and how we work: one figure, set like a journal figure.
-       Panel a is the landscape (reasoning as a trajectory), panels b-d the three linked efforts
-       (Map, Model, Test) joined by arrows, with a loop from the last back to the second. The legend
-       underneath explains each panel. */}}
+{{- /* How we think about it, and how we work: two parts set back to back in one long card on the
+       night ground. Each part has a header row (eyebrow and title beside the paragraph), then its figure:
+       the landscape with its three terms; then Map, Model and Test, joined by arrows, with a loop from
+       the last back to the second. */}}
 {{- with $p.science }}
-{{- $sci := . }}
-<section class="band band--science" aria-labelledby="science-title">
+<section class="band band--science" aria-label="How we think about reasoning, and how we work">
   <div class="wrap">
-    <header class="section-head science__head">
-      {{- with .eyebrow }}<p class="eyebrow eyebrow--on-dark">{{ . }}</p>{{ end }}
-      <h2 id="science-title">{{ .title | markdownify }}</h2>
-      {{- with .text }}<p class="science__lede">{{ . | markdownify }}</p>{{ end }}
-    </header>
-
-    {{- $letters := slice "b" "c" "d" "e" "f" }}
-    <figure class="plate">
+    <div class="plate">
       {{- with .landscape }}
+      {{- $land := . }}
       {{- $labels := slice }}{{ range .terms }}{{ $labels = $labels | append .label }}{{ end }}
-      <div class="plate__panel plate__panel--a">
-        <span class="plate__tag" aria-hidden="true"><b>a</b></span>
-        <div class="landscape__stage">
-          {{- with resources.Get .image }}
-          {{- $m := .Resize "1200x webp q80" }}{{ $l := .Resize (printf "%dx webp q80" .Width) }}
-          <img class="landscape__surface" src="{{ $l.RelPermalink }}" srcset="{{ $m.RelPermalink }} 1200w, {{ $l.RelPermalink }} {{ .Width }}w" sizes="(max-width: 1260px) 100vw, 1120px" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $sci.landscape.alt }}" loading="lazy" decoding="async">
-          {{- else }}
-          {{- errorf "Home page landscape image not found in assets/: %s" .image }}
-          {{- end }}
-          {{- if ge (len $labels) 3 }}{{ partial "lhr/landscape.html" (dict "labels" $labels) }}{{ end }}
-        </div>
-      </div>
-      {{- end }}
-
-      {{- /* Each step has a panel (layouts/partials/lhr/strategy-<art>.html) with a key. */}}
-      {{- with .items }}
-      {{- $loop := $sci.loop }}{{ $n := len . }}
-      <ol class="pillars{{ with $loop }} pillars--loop{{ end }}">
-        {{- range $i, $item := . }}
-        <li class="pillar pillar--{{ add $i 1 }}">
-          {{- $art := printf "lhr/strategy-%s.html" $item.art }}
-          {{- if not (templates.Exists (printf "partials/%s" $art)) }}{{ errorf "Home page panel not found: layouts/partials/%s" $art }}{{ end }}
-          <div class="pillar__panel">
-            <span class="plate__tag" aria-hidden="true"><b>{{ index $letters $i }}</b> {{ $item.title }}</span>
-            <div class="pillar__art">{{ partial $art $item.alt }}</div>
-            {{- with $item.key }}
-            <p class="pillar__key">
-              {{- range . }}<span>{{ partial "lhr/strategy-key.html" .mark }}{{ .label }}</span>{{ end }}
-            </p>
-            {{- end }}
+      <section class="plate__part" aria-labelledby="landscape-title">
+        <header class="plate__head">
+          <div>
+            {{- with .eyebrow }}<p class="eyebrow eyebrow--on-dark">{{ . }}</p>{{ end }}
+            <h2 id="landscape-title">{{ .title | markdownify }}</h2>
           </div>
-          {{- if lt (add $i 1) $n }}<span class="pillar__next" aria-hidden="true"></span>{{ end }}
-          {{- if and $loop (eq $i 1) (gt $n 2) }}<span class="pillar__return-in" aria-hidden="true"></span>{{ end }}
-          {{- if and $loop (eq (add $i 1) $n) (gt $n 2) }}<span class="pillar__return" aria-hidden="true"><span class="pillar__return-label">{{ $loop }}</span></span>{{ end }}
-        </li>
+          {{- with .text }}<p class="plate__lede">{{ . | markdownify }}</p>{{ end }}
+        </header>
+        <div class="plate__stage">
+          <div class="landscape__stage">
+            {{- with resources.Get .image }}
+            {{- $m := .Resize "1200x webp q80" }}{{ $l := .Resize (printf "%dx webp q80" .Width) }}
+            <img class="landscape__surface" src="{{ $l.RelPermalink }}" srcset="{{ $m.RelPermalink }} 1200w, {{ $l.RelPermalink }} {{ .Width }}w" sizes="(max-width: 1260px) 100vw, 1120px" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $land.alt }}" loading="lazy" decoding="async">
+            {{- else }}
+            {{- errorf "Home page landscape image not found in assets/: %s" .image }}
+            {{- end }}
+            {{- if ge (len $labels) 3 }}{{ partial "lhr/landscape.html" (dict "labels" $labels) }}{{ end }}
+          </div>
+        </div>
+        {{- /* the terms, in the order their labels appear on the figure */}}
+        {{- with .terms }}
+        <ul class="plate__terms">
+          {{- range $i, $t := . }}
+          <li>{{ partial "lhr/landscape-key.html" $i }}<span>{{ $t.text | markdownify }}</span></li>
+          {{- end }}
+        </ul>
         {{- end }}
-      </ol>
+      </section>
       {{- end }}
 
-      <figcaption class="plate__legend">
-        <p class="plate__caption"><b>Fig. 1</b>{{ with .caption }} {{ . | markdownify }}{{ end }}</p>
-        {{- with .landscape }}
-        <div class="plate__entry plate__entry--a">
-          <p class="plate__entry-head"><b>a</b> {{ .title }}</p>
-          {{- /* the terms, in the order their labels appear on the figure */}}
-          <ul class="plate__terms">
-            {{- range $i, $t := .terms }}
-            <li>{{ partial "lhr/landscape-key.html" $i }}<span>{{ $t.text | markdownify }}</span></li>
-            {{- end }}
-          </ul>
-        </div>
-        {{- end }}
+      {{- with .approach }}
+      {{- $loop := .loop }}
+      <section class="plate__part" aria-labelledby="approach-title">
+        <header class="plate__head{{ if not .text }} plate__head--solo{{ end }}">
+          <div>
+            {{- with .eyebrow }}<p class="eyebrow eyebrow--on-dark">{{ . }}</p>{{ end }}
+            <h2 id="approach-title">{{ .title | markdownify }}</h2>
+          </div>
+          {{- with .text }}<p class="plate__lede">{{ . | markdownify }}</p>{{ end }}
+        </header>
+        {{- /* Each step has a panel (layouts/partials/lhr/strategy-<art>.html) with a key. */}}
         {{- with .items }}
-        <ol class="plate__entries">
+        {{- $n := len . }}
+        <ol class="pillars{{ with $loop }} pillars--loop{{ end }}">
           {{- range $i, $item := . }}
-          <li class="plate__entry">
-            <p class="plate__entry-head"><b>{{ index $letters $i }}</b> {{ $item.title }}</p>
-            <p>{{ $item.text | markdownify }}</p>
+          <li class="pillar pillar--{{ add $i 1 }}">
+            {{- $art := printf "lhr/strategy-%s.html" $item.art }}
+            {{- if not (templates.Exists (printf "partials/%s" $art)) }}{{ errorf "Home page panel not found: layouts/partials/%s" $art }}{{ end }}
+            <div class="pillar__panel">
+              <h3 class="pillar__title"><span class="pillar__index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span> {{ $item.title }}</h3>
+              <div class="pillar__art">{{ partial $art $item.alt }}</div>
+              {{- with $item.key }}
+              <p class="pillar__key">
+                {{- range . }}<span>{{ partial "lhr/strategy-key.html" .mark }}{{ .label }}</span>{{ end }}
+              </p>
+              {{- end }}
+            </div>
+            {{- if lt (add $i 1) $n }}<span class="pillar__next" aria-hidden="true"></span>{{ end }}
+            {{- if and $loop (eq $i 1) (gt $n 2) }}<span class="pillar__return-in" aria-hidden="true"></span>{{ end }}
+            {{- if and $loop (eq (add $i 1) $n) (gt $n 2) }}<span class="pillar__return" aria-hidden="true"><span class="pillar__return-label">{{ $loop }}</span></span>{{ end }}
+            <p class="pillar__text">{{ $item.text | markdownify }}</p>
           </li>
           {{- end }}
         </ol>
         {{- end }}
-      </figcaption>
-    </figure>
-
-    {{- with .reading }}
-    <div class="science__reading">
-      {{- with .title }}<p class="science__reading-title">{{ . }}</p>{{ end }}
-      <ul>
-        {{- range .items }}
-        <li>{{ .text | markdownify }}{{ with .doi }} <a href="https://doi.org/{{ . }}" rel="noopener">doi:{{ . }}</a>{{ end }}</li>
-        {{- end }}
-      </ul>
+      </section>
+      {{- end }}
     </div>
-    {{- end }}
   </div>
 </section>
 {{- end }}
@@ -171,9 +157,11 @@
 {{- with $p.origins }}
 <section class="band band--origins" aria-labelledby="origins-title">
   <div class="wrap">
-    <header class="section-head origins__head">
-      {{- with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
-      <h2 id="origins-title">{{ .title | markdownify }}</h2>
+    <header class="section-head section-head--split origins__head">
+      <div>
+        {{- with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+        <h2 id="origins-title">{{ .title | markdownify }}</h2>
+      </div>
       {{- with .text }}<p class="origins__lede">{{ . | markdownify }}</p>{{ end }}
     </header>
     <ol class="origins">

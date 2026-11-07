@@ -1,11 +1,10 @@
 ---
-title: "Lookahead in strategic planning"
+title: "Strategic Planning"
 weight: 4
 # Card only for now: listed on the Projects page, no page of its own yet.
 build: { list: always, render: never, publishResources: false }
-reasoning: "Planning"
 question: "How far ahead do we look before we move?"
-summary: "Participants see a position from a game in which players race to line up four pieces, and pick the better of two marked moves. Strategy games have become a model system for human planning. Because every position comes from a bank of 720 solved exactly, we know which move wins and how deep the winning line runs, so we can ask how gaze and brain activity change as the win lies further ahead, and what separates the moves people find from the ones they miss."
+summary: "**Planning:** choosing a move by looking ahead. Possible futures multiply with every move, so no one searches them all: people lean on heuristics, attend to some features of a position and drop others, and search forward only as deep as seems worth it, a trade-off that resource-rational accounts try to capture. Because every position in our board game is solved exactly, we know how deep the winning line runs and whether a quick heuristic would find it, so we can ask how planning depth and forward search show up in gaze and brain activity."
 figure: "board"
 figureAlt: "A 4 by 9 game board with black and white pieces; two empty cells are outlined, one marked with a hollow triangle and one with a hollow square."
 ---

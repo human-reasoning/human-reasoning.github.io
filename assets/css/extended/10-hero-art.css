@@ -37,14 +37,18 @@
     mix-blend-mode: multiply;
 }
 
-/* Peirce: the same warm monochrome, a portrait photograph this time; he looks back toward
-   the page title, his face starting just past its end */
+/* Peirce: the same warm monochrome, a portrait photograph this time, head and shoulders; he
+   looks back toward the page title, his face starting just past its end. A soft oval fade,
+   echoing the photograph's own vignette, replaces the tighter round one. */
 .page-hero__motif--peirce > img {
-    --offset: clamp(80px, 12.5vw, 160px);
-    height: 118%;
+    --offset: clamp(60px, 7.5vw, 110px);
+    top: calc(50% + 0.9rem);        /* a little low, so the hair clears the top of the header */
+    height: 128%;
     width: auto;
     opacity: 0.3;
     mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 92%);
+    mask-image: radial-gradient(50% 50% at 50% 50%, #000 55%, transparent 92%);
 }
 
 /* Ilipa: thin line art, softened like an old print, from the title toward the
