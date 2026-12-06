@@ -1,0 +1,22 @@
+{{- /* Abductive inference, drawn as an inverse problem: wavefronts come out from behind a wall and reach a
+     three-contact probe (the red contact is the observation); dashed rings behind the wall trace them back to a
+     blue hidden source. Context (.) is the aria-label. */ -}}
+<svg class="pfig" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ . }}" focusable="false">
+  <!-- the hidden side, and the wall -->
+  <rect x="12" y="8" width="148" height="154" style="fill: var(--paper-2); stroke: none"/>
+  <path class="line line--strong" d="M160,8 V162"/>
+  <!-- the source, inferred -->
+  <circle class="line line--faint" cx="100" cy="85" r="22"/>
+  <circle class="line line--faint" cx="100" cy="85" r="48"/>
+  <circle class="blue" cx="100" cy="85" r="5"/>
+  <!-- what reaches the visible side -->
+  <path class="line" d="M162.5,20.3 A90,90 0 0 1 162.5,149.7" style="stroke: var(--ink-2); stroke-width: 1.75"/>
+  <path class="line" d="M212.6,20 A130,130 0 0 1 212.6,150" style="opacity: 0.8"/>
+  <path class="line" d="M260.7,29.7 A170,170 0 0 1 260.7,140.3" style="opacity: 0.6"/>
+  <path class="line" d="M305.4,41.3 A210,210 0 0 1 305.4,128.7" style="opacity: 0.4"/>
+  <!-- the probe -->
+  <path class="line" d="M332,52 V118"/>
+  <circle class="ink" cx="332" cy="64" r="3"/>
+  <circle class="red" cx="332" cy="85" r="3.5"/>
+  <circle class="ink" cx="332" cy="106" r="3"/>
+</svg>

@@ -1,0 +1,23 @@
+{{- /* Strategic planning, drawn as forward search: a tree grows left to right from a red root, depth marked by
+     faint guides; most branches are cut short (dashed stubs ending in a bar), and one blue line is followed out to
+     the horizon. Context (.) is the aria-label. */ -}}
+<svg class="pfig" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ . }}" focusable="false">
+  <!-- depth, and the horizon -->
+  <path d="M100,14 V156 M170,14 V156 M240,14 V156" style="fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 4"/>
+  <path d="M310,14 V156" style="fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4"/>
+  <!-- branches considered -->
+  <path class="line" d="M32,85 L100,42 M32,85 L100,128 M100,85 L170,58 M100,85 L170,112 M170,85 L240,96" style="stroke-width: 1.25"/>
+  <!-- branches pruned -->
+  <path class="line line--faint" d="M100,42 L138,27 M100,42 L138,54 M100,128 L138,116 M100,128 L138,143 M170,58 L204,47 M170,112 L204,103 M170,112 L204,124 M240,96 L272,108" style="stroke-width: 1.25"/>
+  <path d="M136.1,22.3 L139.9,31.7 M140.5,50.3 L135.5,57.7 M136,111.3 L140,120.7 M140.4,139.3 L135.6,146.7 M202.6,42.2 L205.4,51.8 M201.4,99 L206.6,107 M206.4,119.6 L201.6,128.4 M274,103.3 L270,112.7" style="fill: none; stroke: var(--ink-3); stroke-width: 1.5"/>
+  <circle class="gray" cx="100" cy="42" r="3"/><circle class="gray" cx="100" cy="128" r="3"/>
+  <circle class="gray" cx="170" cy="58" r="3"/><circle class="gray" cx="170" cy="112" r="3"/>
+  <circle class="gray" cx="240" cy="96" r="3"/>
+  <!-- the line followed -->
+  <path d="M32,85 L100,85 L170,85 L240,68 L310,74" style="fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round"/>
+  <circle class="blue" cx="100" cy="85" r="3.5"/><circle class="blue" cx="170" cy="85" r="3.5"/>
+  <circle class="blue" cx="240" cy="68" r="3.5"/>
+  <circle cx="310" cy="74" r="6" style="fill: var(--surface); stroke: var(--blue); stroke-width: 2.5"/>
+  <!-- the present state -->
+  <circle class="red" cx="32" cy="85" r="4.5"/>
+</svg>

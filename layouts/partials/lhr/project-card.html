@@ -1,4 +1,4 @@
-{{- /* One project card: schematic, title and description. Context: dict "page" (a project page). */ -}}
+{{- /* One project card: figure, title and description. Context: dict "page" (a project page). */ -}}
 {{- $p := .page }}
 {{- $fig := printf "lhr/project-figure-%s.html" ($p.Params.figure | default "") }}
 <article class="project" aria-labelledby="project-{{ $p.File.ContentBaseName }}">

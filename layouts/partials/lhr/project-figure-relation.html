@@ -1,0 +1,29 @@
+{{- /* Relational abstraction, drawn as analogy in a vector space: scattered pairs of dots joined by the same
+     arrow (one relation, many carriers), and a new red dot whose dashed arrow carries that relation, untried,
+     to a blue point. Set-wide colours: red is where reasoning starts, blue where it arrives.
+     Context (.) is the aria-label. */ -}}
+<svg class="pfig" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ . }}" focusable="false">
+  <defs>
+    <marker id="pfig-relation-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="head" d="M0,1 L10,5 L0,9 Z"/>
+    </marker>
+  </defs>
+  <!-- the space -->
+  <g class="gray" style="opacity: 0.5">
+    <circle cx="18" cy="30" r="2"/><circle cx="62" cy="148" r="2"/><circle cx="108" cy="22" r="2"/>
+    <circle cx="146" cy="86" r="2"/><circle cx="182" cy="152" r="2"/><circle cx="214" cy="108" r="2"/>
+    <circle cx="258" cy="20" r="2"/><circle cx="300" cy="66" r="2"/><circle cx="344" cy="32" r="2"/>
+    <circle cx="338" cy="154" r="2"/><circle cx="92" cy="112" r="2"/><circle cx="236" cy="146" r="2"/>
+  </g>
+  <!-- three examples of one relation -->
+  <circle class="ink" cx="34" cy="92" r="4"/><circle class="ink" cx="78" cy="70" r="4"/>
+  <circle class="ink" cx="120" cy="140" r="4"/><circle class="ink" cx="164" cy="118" r="4"/>
+  <circle class="ink" cx="196" cy="62" r="4"/><circle class="ink" cx="240" cy="40" r="4"/>
+  <path class="line" d="M39.8,89.1 L70.8,73.6" marker-end="url(#pfig-relation-head)"/>
+  <path class="line" d="M125.8,137.1 L156.8,121.6" marker-end="url(#pfig-relation-head)"/>
+  <path class="line" d="M201.8,59.1 L232.8,43.6" marker-end="url(#pfig-relation-head)"/>
+  <!-- a new case, and the relation carried over to it -->
+  <path class="line line--faint" d="M281.8,135.1 L312.8,119.6" marker-end="url(#pfig-relation-head)"/>
+  <circle class="red" cx="276" cy="138" r="4.5"/>
+  <circle class="blue" cx="320" cy="116" r="4.5"/>
+</svg>

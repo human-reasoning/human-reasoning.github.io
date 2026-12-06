@@ -1,7 +1,8 @@
 /* ==========================================================================
    Projects page: project cards (layouts/projects/list.html,
    layouts/partials/lhr/project-card.html). Each card opens with a small
-   schematic of its task (layouts/partials/lhr/project-figure-*.html).
+   abstract figure of its kind of reasoning (layouts/partials/lhr/project-figure-*.html),
+   never the task itself.
    ========================================================================== */
 
 .projects__intro { margin-bottom: 0; }
@@ -65,20 +66,16 @@
 .project__summary { margin: 0; font-size: 0.97rem; line-height: 1.65; color: var(--ink-2); }
 .project__summary p { margin: 0; }
 
-/* Task schematics: thin ink line, the logo's red and blue as the only colours */
+/* Figures: thin ink line, the logo's red and blue as the only colours
+   (red where the reasoning starts, blue where it arrives) */
 .pfig { overflow: visible; }
-.pfig .frame { fill: var(--surface); stroke: var(--line-2); stroke-width: 1.25; }
-.pfig .frame--choice { stroke: var(--ink-3); stroke-dasharray: 4 3; }
 .pfig .ink { fill: var(--ink); }
 .pfig .red { fill: var(--red); }
 .pfig .blue { fill: var(--blue); }
 .pfig .gray { fill: var(--mark-gray); }
-.pfig .hollow { fill: none; stroke: var(--ink); stroke-width: 2; }
 .pfig .line { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
 .pfig .line--strong { stroke: var(--ink-2); stroke-width: 3; }
 .pfig .line--faint { stroke-dasharray: 3 4; }
-.pfig .label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; fill: var(--ink-3); }
-.pfig .label--big { font-family: var(--font-serif); font-size: 22px; fill: var(--ink-3); }
 .pfig .head { fill: var(--ink-2); }
 
 @media (max-width: 880px) {

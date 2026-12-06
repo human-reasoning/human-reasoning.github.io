@@ -1,0 +1,9 @@
+{{- /* Conditional logic, drawn as an Euler diagram of "if P, then Q": a red circle P wholly inside a gray circle Q
+     (an echo of the logo). The dot inside P must lie in Q (reasoning forward); the blue dot outside Q must lie outside
+     P (reasoning backward). Context (.) is the aria-label. */ -}}
+<svg class="pfig" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ . }}" focusable="false">
+  <circle cx="152" cy="88" r="72" style="fill: none; stroke: var(--mark-gray); stroke-width: 2"/>
+  <circle cx="128" cy="80" r="36" style="fill: none; stroke: var(--red); stroke-width: 2"/>
+  <circle class="ink" cx="124" cy="82" r="4"/>
+  <circle class="blue" cx="284" cy="60" r="4.5"/>
+</svg>
