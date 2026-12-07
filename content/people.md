@@ -16,7 +16,10 @@ pi:
   photo: images/people/layton-lamsam.jpg
 
 # Everyone else, in the order listed; the section appears once the list has someone in it.
-members: []
+members:
+  - name: Shane Hansen
+    role: Neurodiagnostic Technologist
+    photo: images/people/shane-hansen.jpg
 ---
 
 Interested in working with us? See [how to get in touch](/join/).
