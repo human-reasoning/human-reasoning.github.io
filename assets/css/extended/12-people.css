@@ -1,7 +1,7 @@
 /* ==========================================================================
-   People page (layouts/_default/people.html): the principal investigator,
-   then everyone else in one grid. Portraits are circles ringed like the
-   logo's, as on the home page's three traditions (06-origins.css).
+   People page (layouts/_default/people.html): everyone in one grid, all
+   alike. Portraits are circles ringed like the logo's, as on the home
+   page's three traditions (06-origins.css).
    ========================================================================== */
 
 .portrait {
@@ -59,32 +59,13 @@
 }
 .person__links a:hover { color: var(--red-ink); text-decoration-color: currentColor; }
 
-/* The principal investigator: portrait beside name, role, bio and links */
-.pi {
-    display: flex;
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4rem);
-}
-.pi .portrait { --size: 240px; --ring: var(--red); }
-.pi__body { min-width: 0; max-width: 62ch; }
-.pi__name { margin: 0.4rem 0 0; font-size: var(--step-3); font-weight: 520; line-height: 1.1; }
-.pi__bio { margin-top: 1.1rem; line-height: 1.7; color: var(--ink-2); }
-.pi__bio p { margin: 0 0 0.9em; }
-.pi__bio p:last-child { margin-bottom: 0; }
-
-/* Everyone else: one grid, rings cycling through the logo's three colours */
-.members {
-    margin-top: clamp(3rem, 2rem + 4vw, 5rem);
-    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
-    border-top: 1px solid var(--line);
-}
-.members__title { margin: 0; font-size: var(--step-2); font-weight: 520; line-height: 1.2; }
+/* One grid, rings cycling through the logo's three colours */
 .people-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 2.75rem 2rem;
     list-style: none;
-    margin: 2.25rem 0 0;
+    margin: 0;
     padding: 0;
 }
 .person { margin: 0; }
@@ -98,7 +79,7 @@
 
 /* A quiet line after the people */
 .people__note.prose {
-    max-width: none;                /* its rule spans the page, like the one above the members */
+    max-width: none;                /* its rule spans the page */
     margin-top: clamp(3rem, 2rem + 4vw, 4.5rem);
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
@@ -106,8 +87,6 @@
 }
 
 @media (max-width: 640px) {
-    .pi { flex-direction: column; align-items: flex-start; gap: 1.75rem; }
-    .pi .portrait { --size: 180px; margin-left: 9px; }
     .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.25rem; }
     .person .portrait { --size: 124px; }
 }

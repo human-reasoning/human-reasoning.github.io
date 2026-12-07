@@ -1,43 +1,25 @@
 {{- define "main" }}
-{{- /* People: the principal investigator first, larger and with a bio, then everyone else in one
-     flat grid, each with their role under their name. Front matter `pi` (one person) and
-     `members` (a list); see content/people.md for the fields. Body text follows the grid. */ -}}
+{{- /* People: everyone in one grid, all alike, each with their role under their name. Front matter
+     `people` (a list, in display order); see content/people.md for the fields. Body text follows. */ -}}
 
 <article class="page">
   {{- partial "lhr/page-hero.html" . }}
 
   <div class="wrap page-body">
-    {{- with .Params.pi }}
-    <section class="pi" aria-labelledby="pi-name">
-      {{ partial "lhr/portrait.html" (dict "person" . "size" 240) }}
-      <div class="pi__body">
+    {{- with .Params.people }}
+    <ul class="people-grid" role="list">
+      {{- range . }}
+      <li class="person">
+        {{ partial "lhr/portrait.html" (dict "person" . "size" 150) }}
+        <h2 class="person__name">{{ .name }}</h2>
         <p class="person__role">{{ .role }}</p>
-        <h2 class="pi__name" id="pi-name">{{ .name }}</h2>
         {{- with .bio }}
-        <div class="pi__bio">{{ . | markdownify }}</div>
+        <div class="person__bio">{{ . | markdownify }}</div>
         {{- end }}
         {{ partial "lhr/person-links.html" . }}
-      </div>
-    </section>
-    {{- end }}
-
-    {{- with .Params.members }}
-    <section class="members" aria-labelledby="members-title">
-      <h2 class="members__title" id="members-title">Lab members</h2>
-      <ul class="people-grid" role="list">
-        {{- range . }}
-        <li class="person">
-          {{ partial "lhr/portrait.html" (dict "person" . "size" 150) }}
-          <h3 class="person__name">{{ .name }}</h3>
-          <p class="person__role">{{ .role }}</p>
-          {{- with .bio }}
-          <div class="person__bio">{{ . | markdownify }}</div>
-          {{- end }}
-          {{ partial "lhr/person-links.html" . }}
-        </li>
-        {{- end }}
-      </ul>
-    </section>
+      </li>
+      {{- end }}
+    </ul>
     {{- end }}
 
     {{- with .Content }}
